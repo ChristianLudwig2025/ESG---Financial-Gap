@@ -5,7 +5,7 @@ is decided before the script runs and is asserted in the script.
 
 | Script | Does | Reads | Writes | Check |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| `2_build/2_0_download_index_members.py` | Eikon: DAX/MDAX/SDAX members at the start of 2023, 2024, 2025, with ISIN; run by hand at a machine with Eikon running, not part of `run_all.py` | Eikon API (`EIKON_API_KEY` in repo `.env`) | `1_data/raw/index_members/index_members_eikon.csv` | exactly 40 / 50 / 70 members per index and year; every member has an ISIN; a firm is in one index per year |
 
 Planned first rows (FY2024 replication of `Replication_package/code/`):
 
