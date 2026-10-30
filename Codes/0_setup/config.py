@@ -22,8 +22,15 @@ OVERLEAF_DIR   = REPO.parent / "overleaf_paper"
 # ---- Raw data ---------------------------------------------------------------
 FY2024_FILE  = DATA_RAW / "fy2024" / "Analysis_goal_achievement.xlsx"   # SSRN data, sheet "Ziele"
 FY2024_SHEET = "Ziele"
-FY2023_DIR   = DATA_RAW / "fy2023"                                       # from Rohdaten/, pending
-FY2025_DIR   = DATA_RAW / "fy2025"                                       # from Rohdaten/, pending
+# Copies of Rohdaten/ as received 30.10.2026 (originals: ESG-Financial Gap/Rohdaten/, md5 checked)
+ROHDATEN       = DATA_RAW / "rohdaten_2026-10-30"
+BENNET_FILE    = ROHDATEN / "Bennet_SDAX2025_DAXMDAXSDAX2023.xlsx"   # = "SDAX_2025 (1).xlsx"
+FY2023_SHEET   = "Ziele 2023"          # DAX, MDAX, SDAX (Bennet)
+FY2025_SDAX_SHEET = "Ziele 2025 SDAX"  # SDAX (Bennet)
+SIMON_FILE     = ROHDATEN / "Simon_DAX2025_plus_FY2024.xlsx"         # = "Analysis_goal_achievement.xlsx"
+FY2025_DAX_SHEET = "Ziele2025"         # DAX (Simon); its "Ziele2024" equals FY2024_FILE
+# NOT used: the "Ziele2024" sheet in BENNET_FILE. It has 7 rows of other firms' FY2023
+# targets pasted over Traton and Hornbach rows (checked 30.10.2026).
 
 # ---- Known facts of the FY2024 data (from the SSRN version, Table 1) --------
 # Used as assertions in 2_build: a different file breaks them.

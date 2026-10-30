@@ -28,3 +28,19 @@ Not stated in the SSRN version. Settle with the replication.
 Restored from Excel's misparse of German "(3,619)" as -3619: (3.619), (4.081), 9.708,
 (6.200), (1.144). Confirm with the replication.
 
+
+## Raw data received 30.10.2026: findings of the first check
+Files: `Rohdaten/SDAX_2025 (1).xlsx` (Bennet: SDAX 2025, DAX/MDAX/SDAX 2023) and
+`Rohdaten/Analysis_goal_achievement.xlsx` (Simon: DAX 2025; its Ziele2024 = SSRN data, identical).
+- Bennet's `Ziele2024` is NOT the SSRN data: 7 rows of Deutsche Pfandbriefbank and Pfeiffer
+  Vacuum FY2023 targets sit in place of Traton and Hornbach rows (goal_id 658-661, 829-831),
+  Flatexdegiro STI->LTI in 2 rows. Use the SSRN sheet for FY2024.
+- Target rows: FY2023 948 (153 firms; DAX 316, MDAX 300, SDAX 332), SDAX 2025 421 (68 firms),
+  DAX 2025 336 (41 firms, 8 of them coded index=2). MDAX 2025 missing.
+- Empty or placeholder rows: FY2023 58 (firm name only, e.g. "DWS STI?"), SDAX 2025 4,
+  DAX 2025 481 empty rows with achievement_binary = 0 prefilled (565 zeros for 336 targets).
+- Values to check: negative achievement (ABOUT YOU EBITDA -1.32 in SDAX 2025; Zalando
+  "Nachhaltige Lieferkette" -0.1 in DAX 2025); text values "97,12%%", ">100%", "Review".
+- Coding variants: "Qunatitativ", "Outcome "/"Output " (trailing space), "additiv",
+  "Multiplikativ", combined domains "E,S,G"/"E,G,S", "Keine" as integration, firm names with
+  leading space (" BASF SE"). DAX 2025 uses old column names (company, achievement_binary).
