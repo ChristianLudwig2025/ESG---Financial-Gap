@@ -25,3 +25,4 @@ Checks and exploratory scripts (not in `run_all.py`):
 | Script | Does | Reads | Writes | Check |
 |---|---|---|---|---|
 | `9_checks/9_1_quick_gap_by_year.py` | PRELIMINARY ESG-financial gap per year (descriptives; LPM/OLS with index FE and firm FE, firm-clustered SE) | `targets_panel.parquet` | `7_output/checks/9_1_quick_gap_by_year.txt` | FY2024 = SSRN Table 1 Panel A (ESG 342/115/80, financial 356/99/52) |
+| `9_checks/9_2_quick_design_by_year.py` | PRELIMINARY design analyses of SSRN Tables 3-7 per year and pooled (LPM/OLS, index FE or firm x year FE) | `targets_panel.parquet` | `7_output/checks/9_2_quick_design_by_year.txt` | FY2024 = SSRN Table 1 Panel C (quant. ESG 232/116/78, qual. 110/112/83) |
