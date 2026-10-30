@@ -16,6 +16,7 @@ CODES = Path(__file__).resolve().parent
 # together with its row in claude/pipeline_map.md.
 PIPELINE = [
     "2_build/2_1_load_targets.py",
+    "2_build/2_2_build_master_file.py",
 ]
 
 if not PIPELINE:
