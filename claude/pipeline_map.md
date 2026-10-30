@@ -19,3 +19,9 @@ Planned first rows (FY2024 replication of `Replication_package/code/`):
 | `4_robustness/4_1_appendix.py` | Tables A1-A9 | `targets_fy2024.parquet` | `7_output/appendix_results.pkl` | A9 SEs 3.619 / 4.081 |
 | `7_output/7_1_tables.py` | write `tab_*.tex` | the result files | `Latex-Dateien/tables/` | every coefficient equals the SSRN table |
 | `7_output/7_2_sync_overleaf.py` | copy tables to the Overleaf clone | `Latex-Dateien/tables/` | `../overleaf_paper/tables/` | file list printed; no-op if the clone is absent |
+
+Checks and exploratory scripts (not in `run_all.py`):
+
+| Script | Does | Reads | Writes | Check |
+|---|---|---|---|---|
+| `9_checks/9_1_quick_gap_by_year.py` | PRELIMINARY ESG-financial gap per year (descriptives; LPM/OLS with index FE and firm FE, firm-clustered SE) | `targets_panel.parquet` | `7_output/checks/9_1_quick_gap_by_year.txt` | FY2024 = SSRN Table 1 Panel A (ESG 342/115/80, financial 356/99/52) |
