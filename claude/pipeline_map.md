@@ -7,6 +7,8 @@ is decided before the script runs and is asserted in the script.
 |---|---|---|---|---|
 | `2_build/2_0_download_index_members.py` | Eikon: DAX/MDAX/SDAX members at the start of 2023, 2024, 2025, with ISIN; run by hand at a machine with Eikon running, not part of `run_all.py` | Eikon API (`EIKON_API_KEY` in repo `.env`) | `1_data/raw/index_members/index_members_eikon.csv` | exactly 40 / 50 / 70 members per index and year; every member has an ISIN; a firm is in one index per year |
 
+| `2_build/2_1_load_targets.py` | load FY2023 (Bennet), FY2024 (SSRN), FY2025 SDAX (Bennet), FY2025 DAX (Simon); codebook names; clean values; drop empty rows; keep firm-only rows as "no targets disclosed"; match firms to the Eikon member list (ISIN, authoritative index); write the correction list for the coders | the four sheets in `1_data/raw/`, `index_members_eikon.csv`, `0_setup/firm_crosswalk.csv` | `1_data/processed/targets_panel.parquet`, `7_output/checks/korrekturliste.xlsx` | FY2024 = 1,033 targets / 698 with achievement; every coded firm matched to a member or listed as non-member; members per index-year present or listed as missing |
+
 Planned first rows (FY2024 replication of `Replication_package/code/`):
 
 | Script | Does | Reads | Writes | Check |

@@ -24,6 +24,7 @@
 !Codes/**/
 !Codes/**/*.py
 !Codes/**/*.md
+!Codes/0_setup/*.csv
 
 # Codes/1_data is DATA, not code, despite living under Codes/.
 # Originals stay in the project folder (see CLAUDE.md); this is the copy the scripts read.

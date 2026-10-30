@@ -1,0 +1,18 @@
+name_coded,isin,reason
+CEWE COLOR HOLDING AG,DE0005403901,Eikon name Cewe Stiftung & Co KGaA (same firm)
+DHL Group AG (ex Deutsche Post),DE0005552004,Eikon name DHL AG / Deutsche Post
+DWS STI?,DE000DWS1007,coder note in firm field; DWS Group GmbH & Co KGaA
+Fresenius Mecical Care AG,DE0005785802,typo in source; Fresenius Medical Care AG
+Infineon AG,DE0006231004,short name; Infineon Technologies AG
+KSB AG (PRE-REINCOPORATION),DE0006292030,old Eikon name; KSB SE & Co KGaA
+NewWork SE,DE000NWRK013,spelling; New Work SE
+Pfeiffer Vacuum,DE0006916604,short name; Pfeiffer Vacuum Technology AG
+Porsche AG,DE000PAG9113,Dr. Ing. h.c. F. Porsche AG (car maker; Porsche SE is a separate firm)
+ProSiebenSat1. Media,DE000PSM7770,spelling; ProSiebenSat.1 Media SE
+Redcare Pharmacy N.V. (ex Shop Apotheke),NL0012044747,Eikon name Redcare Pharmacy NV
+Siemens Energy Global GmbH & Co. KG,DE000ENER6Y0,subsidiary name used; listed firm is Siemens Energy AG
+ABOUT YOU HOLDING SE,,not a DAX/MDAX/SDAX member at the start of 2023-2025 per Eikon
+TAKKT AG,,not a DAX/MDAX/SDAX member at the start of 2023-2025 per Eikon
+FRIEDRICH VORWERK GROUP SE,,not a DAX/MDAX/SDAX member at the start of 2023-2025 per Eikon
+MBB SE,,not a DAX/MDAX/SDAX member at the start of 2023-2025 per Eikon
+Münchener Rückversicherungs-Gesellschaft AG,DE0008430026,Eikon name adds "in Muenchen"; Munich Re

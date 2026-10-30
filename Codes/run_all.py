@@ -15,7 +15,7 @@ CODES = Path(__file__).resolve().parent
 # Stages in order. A script is added here in the same change that creates it,
 # together with its row in claude/pipeline_map.md.
 PIPELINE = [
-    # "2_build/2_1_load_fy2024.py",
+    "2_build/2_1_load_targets.py",
 ]
 
 if not PIPELINE:

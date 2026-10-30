@@ -44,3 +44,16 @@ Files: `Rohdaten/SDAX_2025 (1).xlsx` (Bennet: SDAX 2025, DAX/MDAX/SDAX 2023) and
 - Coding variants: "Qunatitativ", "Outcome "/"Output " (trailing space), "additiv",
   "Multiplikativ", combined domains "E,S,G"/"E,G,S", "Keine" as integration, firm names with
   leading space (" BASF SE"). DAX 2025 uses old column names (company, achievement_binary).
+
+## DECISION NEEDED: the SSRN FY2024 sample is not "members at the start of 2024"
+Checked 30.10.2026 against the Eikon member lists (2_0). Coded firms vs members at the start of
+2023 / 2024 / 2025 (same index): FY2023 146 / 137 / 126 of 157; FY2024 (SSRN) 109 / 126 / 138
+of 152; SDAX 2025 46 / 57 / 67 of 70. So FY2023 and FY2025 follow the start-of-year rule, but
+the SSRN FY2024 sample matches the composition at the START OF 2025 (collected then). At the
+start of 2024, 11 coded firms were no members (e.g. Douglas, Renk, TUI, Springer Nature,
+Alzchem) and 17 members are absent (e.g. Covestro, Vitesco, MorphoSys, Telefonica Dtl., Synlab);
+17 firms carry a different index. The SSRN regressions use the coded index.
+Options: (a) recode FY2024 to the start-of-2024 rule (code the 17 missing firms, move the 11
+non-members out, re-assign the index) and report the SSRN numbers as replicated with the old
+sample; (b) keep FY2024 as is and state the different sample date. (a) is consistent with
+the codebook and the other years.
