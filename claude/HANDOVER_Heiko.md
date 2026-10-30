@@ -1,0 +1,98 @@
+# Übergabe an Heiko
+
+Stand: 30.10.2026 (Christian). Was du brauchst, um während Christians Urlaub weiterzuarbeiten.
+
+## Worum es geht
+
+Wir bauen die SSRN-Fassung (FY2024) zu einem Panel FY2023-FY2025 aus. Die neuen Jahre haben
+Bennet (FY2023 alle drei Indizes, SDAX 2025) und Simon (DAX 2025) erhoben. MDAX 2025 fehlt noch.
+Den Gesamtplan findest du in `claude/PROJECT_PLAN.md`.
+
+## Wo was liegt
+
+| Was | Wo |
+|---|---|
+| Paper (live) | Overleaf-Projekt `https://www.overleaf.com/project/6ae48b0c7788557907bcc2fd` |
+| Code | GitHub `ChristianLudwig2025/ESG---Financial-Gap` (privat), lokal `ESG-Financial Gap/esg_gap_repo/` |
+| **Gemeinsame Rohdatendatei** | `ESG-Financial Gap/Rohdaten_final/ESG_Ziele_Panel_2023-2025_Stand_2026-10-30.xlsx` |
+| Ursprungsdateien der Hiwis | `ESG-Financial Gap/Rohdaten/` (nicht mehr verändern) |
+| Codierregeln | `ESG-Financial Gap/Codebook_EN.docx` |
+| Offene Fragen | `claude/OPEN_ISSUES.md` |
+| Was welches Skript macht | `claude/pipeline_map.md` |
+
+Daten liegen nicht auf GitHub. Sie enthalten lizenzierte Refinitiv-Variablen. Die Daten bekommst
+du direkt von Christian (Weg noch festlegen, z. B. Nextcloud).
+
+## Die gemeinsame Rohdatendatei
+
+Drei Blätter:
+- **Ziele:** alle 2.739 Ziele aus 2023-2025 in einer Tabelle, mit ISIN und dem Index zu
+  Jahresbeginn laut Eikon (`index`) neben dem codierten Index (`index_coded`). Dazu 9 Zeilen
+  für Firmen ohne offengelegte Ziele und 74 Platzhalter "NOCH ZU ERHEBEN" (davon 46 MDAX 2025).
+  Die Spalte **`review`** nennt zu jeder Zeile, was zu prüfen oder zu korrigieren ist (390 Zeilen).
+- **Firmenjahre:** jedes Indexmitglied je Jahr mit Status (Ziele erhoben, keine Ziele,
+  noch zu erheben, nicht Mitglied).
+- **Legende:** Bedeutung der Spalten.
+
+Ab jetzt wird **nur noch diese Datei** korrigiert und ergänzt. Das Skript `2_2` überschreibt sie
+nicht, wenn sie existiert. Noch offen ist, die Pipeline (`2_1`) so umzustellen, dass sie diese
+Datei liest statt der vier Einzelblätter (Projektplan 1.10).
+
+## Vorläufige Ergebnisse (vor Korrekturen, ohne MDAX 2025)
+
+Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen exakt.
+
+- **Der ESG-Vorsprung hält in allen Jahren.** Anteil erreichter Ziele ESG vs. finanziell:
+  2023 85 % vs. 62 %, 2024 80 % vs. 52 %, 2025 80 % vs. 49 %. Regressionsabstand 20 bis 31
+  Prozentpunkte, überall p < 0,01.
+- **Er hält auch innerhalb derselben Firma** (Firmen-FE) und **unter rein quantitativen Zielen**.
+- **Quantitativ vs. qualitativ innerhalb ESG:** qualitative ESG-Ziele werden 2023 und 2025
+  deutlich häufiger als erreicht gemeldet (97 % vs. 80 %, 91 % vs. 76 %), 2024 kaum. Bei der
+  Erreichungsintensität kein Unterschied. Das ändert die Aussage der SSRN-Fassung.
+- **Marktbasierte Ziele** schneiden 2024 und 2025 schlecht ab, 2023 nicht. Das stützt die
+  Erklärung über das Börsenumfeld.
+- **ESG x LTI** bei der Intensität in allen Jahren positiv (gepoolt +21 Pp., p < 0,01).
+- **Integration (Tabelle 7)** ist 2023 auffällig, vermutlich eine Codierungsfrage.
+
+## To-do
+
+### Entscheidungen (mit Christina)
+- [ ] **Stichprobe 2024:** Die SSRN-Stichprobe entspricht der Indexzusammensetzung Anfang 2025,
+      nicht Anfang 2024 (Details in `OPEN_ISSUES.md`). Empfehlung: auf Anfang 2024 umstellen
+      (17 Firmen nacherheben, 11 herausnehmen, Index aus der Mitgliederliste).
+- [ ] **Codebook:** Integration (additiv/faktoriell/Zu-/Abschlag/"Keine"/"Multiplikativ",
+      auch für finanzielle Ziele?), strenge `is_quantitative`-Regel auch für 2024?,
+      kombinierte Domänen ("E,S,G").
+- [ ] **Zielzeitschrift** festlegen.
+- [ ] **Datenablage** für Heiko (Nextcloud o. Ä.).
+
+### Daten (Hiwis, in der gemeinsamen Datei)
+- [ ] Spalte `review` abarbeiten, u. a.: negative Erreichungswerte (ABOUT YOU EBITDA -1,32;
+      Zalando -0,1), Text statt Zahl ("97,12%%", ">100%", "Review"), fehlende Indizes
+      (Linde, Software AG, DWS 2023), Porsche AG DAX 2025, 2 qualitative finanzielle Ziele 2023.
+- [ ] Nicht-Mitglieder prüfen: ABOUT YOU, TAKKT, Friedrich Vorwerk, MBB, Encavis (2025).
+- [ ] Firmen ohne Ziele bestätigen (Platzhalterzeilen ohne `goal`).
+- [ ] **MDAX 2025 erheben** (46 Platzhalter; 4 MDAX-Firmen stehen schon in anderen Blättern).
+- [ ] Die übrigen 28 "NOCH ZU ERHEBEN"-Zeilen (davon 17 für 2024, abhängig von der Entscheidung).
+- [ ] 15 % doppelt codieren (Inter-Rater-Reliabilität).
+
+### Code
+- [ ] `2_1` auf die gemeinsame Datei umstellen.
+- [ ] Eikon-Skript für Kontrollvariablen je Firmenjahr (per ISIN).
+- [ ] Python-Replikation FY2024 (Tabellen 1-7, A1-A9), dann generierte Tabellen nach Overleaf.
+- [ ] Panel-Analysen laut Projektplan Phase 3.
+
+### Paper
+- [ ] Michaely et al. (2024) ergänzen, `% VERIFY`-Einträge in `library.bib` prüfen.
+- [ ] Clustering in Tabelle A6 klären.
+
+## So läuft die Pipeline
+
+```
+cd esg_gap_repo
+uv venv && uv pip install -r requirements.txt
+.venv/Scripts/python.exe Codes/run_all.py
+```
+`2_0` (Eikon-Download) läuft nicht in `run_all.py`, nur von Hand an einem Rechner mit Eikon.
+Die Eikon-Liste liegt bereits vor. Jedes Skript druckt am Ende, was es gelesen, geprüft und
+geschrieben hat, und bricht ab, wenn eine Prüfung fehlschlägt.

@@ -37,7 +37,9 @@ moved to an unlinked copy (the ID above). Never link the live Overleaf project t
 - What is open: `claude/OPEN_ISSUES.md`.
 - Which script does what: `claude/pipeline_map.md`. Read it before adding or moving a script.
 - Which table goes where in the paper: `claude/output_spec.md`. Read it before writing output code.
-- Handover for Heiko: `claude/HANDOVER_Heiko.md`.
+- Handover and to-do list for Heiko: `claude/HANDOVER_Heiko.md`.
+- Project plan (phases, owners, done criteria): `claude/PROJECT_PLAN.md`.
+- The coders correct only the master Excel `ESG-Financial Gap/Rohdaten_final/ESG_Ziele_Panel_2023-2025_Stand_<date>.xlsx`; `2_2` never overwrites it.
 
 ## Conventions
 

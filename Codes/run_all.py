@@ -25,5 +25,9 @@ if not PIPELINE:
 
 for rel in PIPELINE:
     print(f"\n===== {rel} =====")
-    runpy.run_path(str(CODES / rel), run_name="__main__")
+    try:
+        runpy.run_path(str(CODES / rel), run_name="__main__")
+    except SystemExit as e:          # a script may stop early on purpose (exit code 0)
+        if e.code not in (0, None):
+            raise
 print("\nrun_all.py finished: all", len(PIPELINE), "scripts ran.")

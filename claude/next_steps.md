@@ -2,22 +2,20 @@
 
 ## Where we stand (30.10.2026)
 
-- SSRN version (FY2024 cross-section) rebuilt in LaTeX and pushed to Overleaf
-  (`../overleaf_paper/`). Tables there are STATIC transcriptions of the SSRN tables.
-- This repo set up after the Barrage Signal layout. FY2024 data copied to
-  `Codes/1_data/raw/fy2024/` (md5 identical to `Replication_package/data/`).
-- FY2023 and FY2025 data: Christian is entering them into Excel files in `Rohdaten/`.
-  MDAX FY2025 is still missing.
+- Paper: LaTeX rebuild of SSRN 6469820 in Overleaf (`../overleaf_paper/`), tables still STATIC.
+- Data: Eikon member lists 2023-2025 (`2_0`), loader with checks (`2_1`), one master Excel
+  `Rohdaten_final/ESG_Ziele_Panel_2023-2025_Stand_2026-10-30.xlsx` (`2_2`). From now on the
+  coders correct and extend only that file (column `review`).
+- Preliminary results (`9_1`, `9_2`): the ESG-financial gap holds in 2023, 2024 and 2025, also
+  within firm and among quantitative targets only. Details in `HANDOVER_Heiko.md`.
+- Open decisions: FY2024 sample date, codebook rules (see `OPEN_ISSUES.md`).
 
 ## Next
 
-1. **Python replication of FY2024**: port `Replication_package/code/01-05_*.R` to
-   `Codes/2_build` + `3_main` + `4_robustness` + `7_output`. Done when every number of
-   Tables 1-7 and A1-A9 matches the SSRN version (A9 standard errors included).
-   Then the generated tables replace the static ones under the same names.
-2. **Harmonise to the codebook**: rename FY2024 variables to `Codebook_EN.docx` names
-   and settle the conflicts in `OPEN_ISSUES.md` before pooling years.
-3. **Panel analyses** once `Rohdaten/` is filled: year-by-year baseline, ESG x year,
-   firm FE and firm-year FE (within-firm gap), DAX+SDAX balanced sample, ratcheting,
-   ESG-score validation.
-4. Handover note for Heiko (`claude/HANDOVER_Heiko.md`) before Christian's leave.
+1. Decisions with Christina and Heiko: FY2024 sample, codebook rules, journal, data sharing.
+2. Switch `2_1` to read the master Excel (once the coders work in it).
+3. Eikon script for firm controls per firm-year (by ISIN).
+4. Python replication of FY2024 (Tables 1-7, A1-A9), generated tables to Overleaf.
+5. Panel analyses (`PROJECT_PLAN.md` phase 3).
+
+Full to-do list: `HANDOVER_Heiko.md`. Plan: `PROJECT_PLAN.md`.

@@ -31,6 +31,11 @@ import config as cfg  # noqa: E402
 STAND = date.today().isoformat()
 OUT_DIR = cfg.REPO.parent / "Rohdaten_final"
 OUT = OUT_DIR / f"ESG_Ziele_Panel_2023-2025_Stand_{STAND}.xlsx"
+# Never overwrite: once the coders correct this file, it is the new master and a rerun
+# must not destroy their work. Delete or rename the file by hand to rebuild it.
+if OUT.exists():
+    print(f"{OUT.name} exists already; not overwritten (the coders may be editing it).")
+    raise SystemExit(0)
 COVERED = {"FY2023": ["DAX", "MDAX", "SDAX"], "FY2024": ["DAX", "MDAX", "SDAX"],
            "FY2025_SDAX": ["SDAX"], "FY2025_DAX": ["DAX"], "FY2025_MDAX": ["MDAX"]}
 CODER = {"FY2023": "Bennet", "FY2024": "Christian (SSRN)", "FY2025_SDAX": "Bennet",
