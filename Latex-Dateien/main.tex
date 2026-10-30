@@ -1,0 +1,56 @@
+\documentclass[12pt]{article}
+\input{preamble}
+
+% ---- blind-review toggle: \blindreviewtrue for the anonymous version
+\newif\ifblindreview
+\blindreviewfalse
+% ---- executive summary toggle: SSRN version has one, journal versions usually not
+\newif\ifexecsummary
+\execsummarytrue
+
+\title{How Challenging Are ESG Targets in Executive Compensation?\\The ESG-Financial Performance Gap\\[0.5em]
+  \large A Target-Level Analysis of German Listed Firms}
+\ifblindreview
+  \author{}
+\else
+  \input{titlepage}
+\fi
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent This paper examines the level of ambition of environmental, social, and governance (ESG) targets in executive compensation. Using hand-collected, target-level data from compensation reports of German listed firms for fiscal year 2024, we find that ESG targets are surpassed more frequently and to a greater extent than financial targets. The ESG target overachievement does not appear to be driven by firm-specific effects such as equity market index listing. A potential lack of quantification of ESG targets also does not explain the higher achievement rates, neither does additive or factorial type of target integration, the proximity of target content to management discretion or the target sub-domain. However, the time horizon of the compensation incentives seems to play a role so that the ESG-financial target achievement differential appears to increase for long-term incentives. In combination with the comparably low weights attached to ESG targets, our findings suggest that the incentivization effect of ESG pay appears to be relatively mild and rather homogeneous across firms and compensation designs.
+
+\medskip
+\noindent\textbf{Keywords:} Corporate Governance, ESG compensation, executive pay, sustainability targets, Goal Setting Theory, target achievement, German listed firms
+\end{abstract}
+
+\ifexecsummary
+  \clearpage
+  \section*{Executive Summary}
+  \input{sections/00_executive_summary}
+\fi
+
+\clearpage
+\input{sections/01_introduction}
+\input{sections/02_theory_literature}
+\input{sections/03_data_methodology}
+\input{sections/04_descriptives}
+\input{sections/05_main_results}
+\input{sections/06_robustness}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\clearpage
+\bibliography{library}
+
+\clearpage
+\appendix
+\section*{Appendix}
+\appendixtables
+\input{sections/09_appendix}
+
+\end{document}

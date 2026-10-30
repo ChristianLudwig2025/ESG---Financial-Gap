@@ -1,0 +1,45 @@
+# Ignore everything by default: deny-all + whitelist (same rule as the Barrage Signal repo).
+#
+# WHY: the data are hand-collected targets merged with LICENSED Refinitiv controls
+# (revenue, leverage, ESG scores). An extension blacklist (*.xlsx, *.csv) fails OPEN on
+# any format nobody listed. A deny-all fails CLOSED, but SILENTLY: plain `git status`
+# never shows an ignored file. After any whitelist edit, run
+#     git status --porcelain -uall --ignored=matching | grep '^!!'
+# and check that every source file you expect is NOT in that list.
+*
+
+# Files at the root
+!.gitignore
+!CLAUDE.md
+!README.md
+!requirements.txt
+
+# Tracking and decision records
+!claude/
+!claude/**/
+!claude/**/*.md
+
+# Analysis source: the CODE only, never its inputs or outputs.
+!Codes/
+!Codes/**/
+!Codes/**/*.py
+!Codes/**/*.md
+
+# Codes/1_data is DATA, not code, despite living under Codes/.
+# Originals stay in the project folder (see CLAUDE.md); this is the copy the scripts read.
+Codes/1_data/
+Codes/7_output/
+
+# Manuscript source. Overleaf is the LIVE channel; this is the git-side copy.
+!Latex-Dateien/
+!Latex-Dateien/**/
+!Latex-Dateien/**/*.tex
+!Latex-Dateien/**/*.bib
+!Latex-Dateien/**/*.txt
+
+# Never, under any whitelist above
+.env
+.env.*
+desktop.ini
+**/__pycache__/
+*.pyc

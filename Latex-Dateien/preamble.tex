@@ -1,0 +1,29 @@
+% preamble.tex -- packages and custom commands only
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{newtxtext,newtxmath}      % Times-like, as in the SSRN version
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+
+% tables
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{longtable}
+\usepackage{caption}
+\captionsetup[table]{position=above,labelfont=it,textfont=bf,labelsep=newline,justification=centering,skip=4pt}
+
+% references and links
+\usepackage[round,authoryear]{natbib}
+\bibliographystyle{apalike}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% appendix tables numbered A1, A2, ...
+\newcommand{\appendixtables}{%
+  \setcounter{table}{0}%
+  \renewcommand{\thetable}{A\arabic{table}}}

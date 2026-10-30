@@ -1,0 +1,6 @@
+% Formatting fixes against the SSRN PDF:
+%  A4: star legend order made consistent with all other tables.
+%  A7: decimal commas (7,26) -> decimal points.
+%  A9: Excel had read German '(3,619)' as the negative number -3619. Restored as
+%      (3.619), (4.081), 9.708, (6.200), (1.144). VERIFY with the replication.
+%  A6: had no table note in the PDF; note added from the text of Section 6.3.
