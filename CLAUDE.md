@@ -19,6 +19,8 @@ C-journal. Christian leads; Heiko Mussmann continues the work during Christian's
 | Analysis code | `Codes/` (`0_setup`, `2_build`, `3_main`, `4_robustness`, `7_output`, `9_checks`); run everything with `python Codes/run_all.py` |
 | Settings and paths | `Codes/0_setup/config.py`. No absolute paths in scripts |
 | Data (copy the scripts read) | `Codes/1_data/raw/` (untracked). Originals: the project folder `ESG-Financial Gap/` (FY2024: `Replication_package/data/Analysis_goal_achievement.xlsx`; FY2023 and FY2025: `Rohdaten/`). Copy in again when an original changes; never edit the copy |
+| Master data file | `ESG-Financial Gap/Rohdaten_final/ESG_Ziele_Panel_2023-2025_Stand_<date>.xlsx`. The ONLY file the coders edit. `2_1` reads it when it exists (goal = "keine Ziele offengelegt" marks a firm-year without targets, an empty goal a placeholder still to be coded) |
+| Shared copy (co-authors, coders) | Hessenbox folder "ESG - Financial Gap" (next.hessenbox.de). No sync client on this PC yet: up- and download by hand |
 | Coding rules | `Codes/1_data/raw/Codebook_EN.docx` (original: `ESG-Financial Gap/Codebook_EN.docx`) |
 | Generated tables | `Latex-Dateien/tables/` (written by `Codes/7_output/`), then synced to the Overleaf clone |
 | Manuscript | Overleaf project `6ae48b0c7788557907bcc2fd` is the LIVE channel, cloned as the sibling folder `../overleaf_paper/`. `Latex-Dateien/` is the git-side copy |

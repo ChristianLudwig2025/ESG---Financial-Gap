@@ -75,26 +75,48 @@ def flag(df, mask, problem, value_col=None):
     return int(mask.sum())
 
 
+# Two modes. "master": the master Excel built by 2_2 exists and is THE source (the coders
+# correct and extend only that file). "sources": no master yet, read the four original sheets
+# (used once, to build the master).
+masters = sorted(C.MASTER_DIR.glob(C.MASTER_GLOB))
+MODE = "master" if masters else "sources"
+COVERED = {s[0]: s[5] for s in SOURCES} | {"FY2025_MDAX": ["MDAX"]}
+
 frames = []
-for label, year, path, sheet, coder, covered in SOURCES:
-    raw = pd.read_excel(path, sheet_name=sheet)
-    raw.columns = [str(c) for c in raw.columns]
-    raw = raw.rename(columns=RENAME)
-    raw["excel_row"] = raw.index + 2                 # Excel row number (header = row 1)
-    n0 = len(raw)
+if MODE == "master":
+    master = masters[-1]                      # latest "Stand" date
+    raw = pd.read_excel(master, sheet_name="Ziele")
+    raw = raw.rename(columns={"coded_by": "coder", "source_sheet": "sheet", "index": "index_member_file"})
+    raw["excel_row"] = raw.index + 2          # row in the MASTER file
     for c in ["firm", "goal"]:
         raw[c] = raw[c].astype("string").str.strip().replace("", pd.NA)
     empty = raw["firm"].isna() & raw["goal"].isna()
-    d = raw.loc[~empty].copy()
-    d["sheet"], d["year"], d["coder"] = label, year, coder
-    if "year" in raw.columns:  # coded year differs from the sheet's year
-        coded_year = pd.to_numeric(raw.loc[~empty, "year"], errors="coerce")
-        d["year_coded"] = coded_year
-    say(f"{label}: read {n0} rows from {Path(path).name} [{sheet}], dropped {int(empty.sum())} "
-        f"empty rows (no firm, no goal) -> {len(d)} rows")
-    frames.append(d)
-
-df = pd.concat(frames, ignore_index=True)
+    unknown = sorted(set(raw.loc[~empty, "sheet"].dropna()) - set(COVERED))
+    assert not unknown, f"unknown source_sheet values in the master file: {unknown}"
+    assert raw.loc[~empty, "sheet"].notna().all(), "rows without source_sheet in the master file"
+    df = raw.loc[~empty].copy()
+    df["year"] = pd.to_numeric(df["year"], errors="raise").astype(int)
+    say(f"MODE master: read {len(raw)} rows from {master.name}, dropped {int(empty.sum())} empty rows "
+        f"-> {len(df)} rows")
+else:
+    for label, year, path, sheet, coder, covered in SOURCES:
+        raw = pd.read_excel(path, sheet_name=sheet)
+        raw.columns = [str(c) for c in raw.columns]
+        raw = raw.rename(columns=RENAME)
+        raw["excel_row"] = raw.index + 2                 # Excel row number (header = row 1)
+        n0 = len(raw)
+        for c in ["firm", "goal"]:
+            raw[c] = raw[c].astype("string").str.strip().replace("", pd.NA)
+        empty = raw["firm"].isna() & raw["goal"].isna()
+        d = raw.loc[~empty].copy()
+        d["sheet"], d["year"], d["coder"] = label, year, coder
+        if "year" in raw.columns:  # coded year differs from the sheet's year
+            coded_year = pd.to_numeric(raw.loc[~empty, "year"], errors="coerce")
+            d["year_coded"] = coded_year
+        say(f"MODE sources. {label}: read {n0} rows from {Path(path).name} [{sheet}], dropped "
+            f"{int(empty.sum())} empty rows (no firm, no goal) -> {len(d)} rows")
+        frames.append(d)
+    df = pd.concat(frames, ignore_index=True)
 
 # ---------------------------------------------------------------- 2. clean values
 VALUE_FIXES = {
@@ -110,8 +132,18 @@ for col in ["is_ESG", "goal_domain", "goal_type", "goal_category", "is_quantitat
             df.loc[df[col] == bad, col] = good
             say(f"  unified {col}: '{bad}' -> '{good}' ({n} rows)")
 
-df["no_targets_disclosed"] = df["goal"].isna() & df["is_ESG"].isna()
-targets = ~df["no_targets_disclosed"]
+if MODE == "master":
+    # convention of the master file: goal = NO_TARGETS for a firm-year without disclosed
+    # targets; an empty goal is a placeholder still to be coded
+    df["no_targets_disclosed"] = df["goal"].str.lower() == C.NO_TARGETS.lower()
+    df["to_be_coded"] = df["goal"].isna() & df["is_ESG"].isna()
+    df.loc[df["no_targets_disclosed"], "goal"] = pd.NA
+else:
+    df["no_targets_disclosed"] = df["goal"].isna() & df["is_ESG"].isna()
+    df["to_be_coded"] = False
+say(f"  firm rows without targets: {int(df.no_targets_disclosed.sum())}, "
+    f"placeholders still to be coded: {int(df.to_be_coded.sum())}")
+targets = ~df["no_targets_disclosed"] & ~df["to_be_coded"]
 NA_WORDS = {"n.a", "n.a.", "na", "n/a"}
 
 
@@ -194,10 +226,15 @@ for nm in firm_names:
         continue
     hits = key_to_isin.get(norm(nm), set())
     match[nm] = (next(iter(hits)), "name") if len(hits) == 1 else (None, f"unmatched ({len(hits)} hits)")
-df["isin"] = df["firm"].map(lambda n: match[n][0] if n in match else None)
+name_isin = df["firm"].map(lambda n: match[n][0] if n in match else None)
+if "isin" in df.columns:   # master mode: the ISIN in the file wins, the name fills gaps
+    df["isin"] = df["isin"].astype("string").str.strip().replace("", pd.NA).fillna(name_isin)
+else:
+    df["isin"] = name_isin
 how = pd.Series({n: v[1] for n, v in match.items()})
 say(f"\nFirm matching: {len(firm_names)} coded names: {how.str.split(' ').str[0].value_counts().to_dict()}")
-unmatched = sorted(how.index[how.str.startswith("unmatched")])
+no_isin_names = set(df.loc[df["isin"].isna(), "firm"].dropna())
+unmatched = sorted(n for n in how.index[how.str.startswith("unmatched")] if n in no_isin_names)
 for n in unmatched:
     say(f"  UNMATCHED (add to firm_crosswalk.csv): {n!r}")
 assert not unmatched, f"{len(unmatched)} coded firm names neither matched nor in the crosswalk"
@@ -207,13 +244,17 @@ mem = members.rename(columns={"index": "index_member"})[["year", "isin", "index_
 n_before = len(df)
 df = df.merge(mem, on=["year", "isin"], how="left", validate="m:1")
 assert len(df) == n_before, "member merge changed the row count"
-df["index_coded"] = pd.to_numeric(df["index"], errors="coerce").map(INDEX_CODE)
+if MODE == "sources":
+    df["index_coded"] = pd.to_numeric(df["index"], errors="coerce").map(INDEX_CODE)
+else:
+    df["index_coded"] = df["index_coded"].astype("string").str.strip().replace("", pd.NA)
 say("\nMembership checks (sample = members at the start of the year):")
-firm_rows = df.groupby(["sheet", "year", "firm"], dropna=False).agg(
+firm_rows = df[~df["to_be_coded"]].groupby(["sheet", "year", "firm"], dropna=False).agg(
     isin=("isin", "first"), index_member=("index_member", "first"),
     index_coded=("index_coded", lambda s: s.dropna().mode().iat[0] if s.notna().any() else None),
     n_rows=("goal", "size"), excel_row=("excel_row", "min"), coder=("coder", "first")).reset_index()
-covered = {s[0]: s[5] for s in SOURCES}
+covered = COVERED
+SHEET_YEAR = {"FY2023": 2023, "FY2024": 2024, "FY2025_SDAX": 2025, "FY2025_DAX": 2025, "FY2025_MDAX": 2025}
 
 
 def flag_firm(mask, problem):
@@ -237,7 +278,8 @@ dups = firm_rows.dropna(subset=["isin"]).groupby(["year", "isin"])["sheet"].nuni
 say(f"  same firm in two sheets of one year: {int((dups > 1).sum())}")
 
 missing = []
-for label, year, *_rest in SOURCES:
+for label in (list(covered) if MODE == "master" else [s[0] for s in SOURCES]):
+    year = SHEET_YEAR[label]
     for idx in covered[label]:
         mem_y = members[(members.year == year) & (members["index"] == idx)]
         present = set(df.loc[df.year == year, "isin"].dropna())
@@ -248,24 +290,33 @@ missing = pd.DataFrame(missing)
 say(f"  members with no row at all (neither targets nor 'no targets'): {len(missing)}")
 if len(missing):
     say(missing.groupby(["sheet", "index"]).size().to_string())
-say("  MDAX FY2025 is not collected yet: its 50 members are not checked.")
+tbc = df[df["to_be_coded"]].groupby(["sheet", "index_member"], dropna=False).size()
+say(f"  placeholders still to be coded: {int(df['to_be_coded'].sum())}")
+if len(tbc):
+    say(tbc.to_string())
+if MODE == "sources":
+    say("  MDAX FY2025 is not in the source sheets: its 50 members are not checked here.")
 
 # ---------------------------------------------------------------- 6. assemble and check
 df["index_analysis"] = df["index_member"]      # the index the analysis uses
-fy24 = df[df.sheet == "FY2024"]
-n24, n24_ach = int((~fy24.no_targets_disclosed).sum()), int(fy24.achievement_share.notna().sum())
+fy24 = df[(df.sheet == "FY2024") & targets]
+n24, n24_ach = len(fy24), int(fy24.achievement_share.notna().sum())
 say(f"\nFY2024 check: {n24} targets (SSRN {C.FY2024_N_TARGETS}), {n24_ach} with numeric "
     f"achievement (SSRN {C.FY2024_N_WITH_ACHIEV})")
-assert n24 == C.FY2024_N_TARGETS and n24_ach == C.FY2024_N_WITH_ACHIEV, "FY2024 differs from the SSRN data"
+if MODE == "sources":
+    assert n24 == C.FY2024_N_TARGETS and n24_ach == C.FY2024_N_WITH_ACHIEV, "FY2024 differs from the SSRN data"
+elif (n24, n24_ach) != (C.FY2024_N_TARGETS, C.FY2024_N_WITH_ACHIEV):
+    say("  NOTE: FY2024 in the master file differs from the SSRN data (corrections or new sample).")
 
 keep = ["sheet", "coder", "excel_row", "year", "year_coded", "goal_id", "firm", "isin", "name_common",
-        "index_coded", "index_member", "index_analysis", "no_targets_disclosed", "goal", "is_ESG",
+        "index_coded", "index_member", "index_analysis", "no_targets_disclosed", "to_be_coded", "goal", "is_ESG",
         "goal_domain", "goal_type", "goal_category", "is_quantitative", "is_STI_or_LTI", "integration",
         "achievement_pct", "achievement_pct_status", "achievement_share", "achievement_indicator",
         "achievement_ind", "weight_pct", "benchmark_type", "has_baseline", "has_corridor", "target_value",
         "target_unit", "target_baseline_year", "target_horizon_year", "co2_target_preexisting",
         "comments", "source", "Anteil am Finanziell / ESG", "Gesamt-Gewichtung", "ESG_weight",
-        "revenue_2023", "revenue_2024", "leverage_2023", "leverage_2024", "branche"]
+        "revenue_2023", "revenue_2024", "leverage_2023", "leverage_2024", "branche", "review",
+        "goal_id_source"]
 panel = df[[c for c in keep if c in df.columns]].copy()
 for c in ["achievement_pct", "achievement_indicator", "goal_id", "weight_pct", "target_value",
           "target_baseline_year", "target_horizon_year", "co2_target_preexisting", "has_baseline",
@@ -286,7 +337,8 @@ assert OUT_PANEL.stat().st_size > 0 and OUT_CHECKS.stat().st_size > 0
 
 say("\nPanel by sheet:")
 say(panel.groupby("sheet").agg(rows=("firm", "size"), firms=("isin", "nunique"),
-                               targets=("no_targets_disclosed", lambda s: int((~s).sum())),
+                               targets=("goal", "count"),
+                               to_be_coded=("to_be_coded", "sum"),
                                no_target_firms=("no_targets_disclosed", "sum"),
                                with_achievement=("achievement_share", "count")).to_string())
 say(f"\nWrote {OUT_PANEL} ({len(panel)} rows)")

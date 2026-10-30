@@ -59,7 +59,8 @@ panel["review"] = [("; ".join(x for x in (a, b) if x)) for a, b in zip(r, f)]
 nd = panel["no_targets_disclosed"]
 panel.loc[nd, "review"] = panel.loc[nd, "review"].where(panel.loc[nd, "review"] == "",
                                                         panel.loc[nd, "review"] + "; ")
-panel.loc[nd, "review"] += "keine Ziele offengelegt? (Zeile ohne Ziel) bitte bestaetigen"
+panel.loc[nd, "review"] += "keine Ziele offengelegt: bitte bestaetigen"
+panel.loc[nd, "goal"] = cfg.NO_TARGETS     # convention of the master file (config.NO_TARGETS)
 fy24 = panel["sheet"] == "FY2024"
 panel.loc[fy24 & panel["index_member"].isna(), "review"] += \
     "; Stichprobe 2024 offen (SSRN-Stichtag Anfang 2025)"
@@ -88,6 +89,23 @@ cols = ["year", "index_member", "index_coded", "firm", "isin", "goal", "is_ESG",
         "co2_target_preexisting", "comments", "source", "review", "coder", "sheet", "excel_row",
         "goal_id"]
 ziele = pd.concat([panel, ph], ignore_index=True)
+
+
+def as_cell(v):
+    """The panel stores raw values as text; write numbers back as numbers, keep text as text."""
+    if pd.isna(v):
+        return None
+    try:
+        return float(str(v).replace(",", ".")) if str(v).strip() not in ("",) else None
+    except ValueError:
+        return str(v)
+
+
+for c in ["achievement_pct", "achievement_indicator", "weight_pct", "target_value",
+          "target_baseline_year", "target_horizon_year", "co2_target_preexisting", "has_baseline",
+          "has_corridor", "Anteil am Finanziell / ESG", "Gesamt-Gewichtung", "ESG_weight", "goal_id"]:
+    if c in ziele.columns:
+        ziele[c] = ziele[c].map(as_cell).astype(object)
 ziele = ziele.rename(columns={"goal_id": "goal_id_source"})
 ziele["index"] = ziele["index_member"]
 ziele = ziele.sort_values(["year", "index_member", "firm", "sheet", "excel_row"],
@@ -139,7 +157,7 @@ LEGENDE = [
 legende = pd.DataFrame(LEGENDE, columns=["Spalte", "Bedeutung"])
 
 # ---- checks ---------------------------------------------------------------------------
-n_targets_out = int(ziele["goal"].notna().sum())
+n_targets_out = int((ziele["goal"].notna() & (ziele["goal"] != cfg.NO_TARGETS)).sum())
 assert n_targets_out == n_targets_panel, f"{n_targets_out} target rows, panel has {n_targets_panel}"
 n_mdax25 = int((ziele["source_sheet"] == "FY2025_MDAX").sum())
 n_mdax25_status = int(((firmenjahre["year"] == 2025) & (firmenjahre["index"] == "MDAX")

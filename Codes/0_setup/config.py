@@ -32,6 +32,11 @@ FY2025_DAX_SHEET = "Ziele2025"         # DAX (Simon); its "Ziele2024" equals FY2
 # NOT used: the "Ziele2024" sheet in BENNET_FILE. It has 7 rows of other firms' FY2023
 # targets pasted over Traton and Hornbach rows (checked 30.10.2026).
 
+# Master Excel (built once by 2_2, then corrected by the coders; 2_1 reads it when present)
+MASTER_DIR  = REPO.parent / "Rohdaten_final"
+MASTER_GLOB = "ESG_Ziele_Panel_2023-2025_Stand_*.xlsx"
+NO_TARGETS  = "keine Ziele offengelegt"     # value of `goal` for a firm-year without targets
+
 # ---- Known facts of the FY2024 data (from the SSRN version, Table 1) --------
 # Used as assertions in 2_build: a different file breaks them.
 FY2024_N_TARGETS      = 1033
