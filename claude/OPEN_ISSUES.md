@@ -28,6 +28,3 @@ Not stated in the SSRN version. Settle with the replication.
 Restored from Excel's misparse of German "(3,619)" as -3619: (3.619), (4.081), 9.708,
 (6.200), (1.144). Confirm with the replication.
 
-## Overleaf GitHub sync still linked
-The GitHub repo was created by Overleaf's sync. Unlink it in Overleaf
-(Menu > GitHub), otherwise a "pull from GitHub" copies the code into the paper.

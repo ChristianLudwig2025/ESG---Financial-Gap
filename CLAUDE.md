@@ -21,15 +21,15 @@ C-journal. Christian leads; Heiko Mussmann continues the work during Christian's
 | Data (copy the scripts read) | `Codes/1_data/raw/` (untracked). Originals: the project folder `ESG-Financial Gap/` (FY2024: `Replication_package/data/Analysis_goal_achievement.xlsx`; FY2023 and FY2025: `Rohdaten/`). Copy in again when an original changes; never edit the copy |
 | Coding rules | `Codes/1_data/raw/Codebook_EN.docx` (original: `ESG-Financial Gap/Codebook_EN.docx`) |
 | Generated tables | `Latex-Dateien/tables/` (written by `Codes/7_output/`), then synced to the Overleaf clone |
-| Manuscript | Overleaf project `6ae4752f0559559b46535f07` is the LIVE channel, cloned as the sibling folder `../overleaf_paper/`. `Latex-Dateien/` is the git-side copy |
+| Manuscript | Overleaf project `6ae48b0c7788557907bcc2fd` is the LIVE channel, cloned as the sibling folder `../overleaf_paper/`. `Latex-Dateien/` is the git-side copy |
 | Old R pipeline (reference for the FY2024 numbers) | `ESG-Financial Gap/Replication_package/code/` |
 
 ⛔ **`Codes/1_data/` is DATA, not code**, and holds licensed Refinitiv variables. The
 `.gitignore` is deny-all + whitelist on purpose. Do not "simplify" it to an extension list.
 
-⛔ **The GitHub repo was created by Overleaf's GitHub sync.** Never press "Pull GitHub
-changes into Overleaf" in Overleaf: it would copy `Codes/` and `claude/` into the paper.
-The sync link should be removed (Overleaf Menu > GitHub > unlink).
+⛔ **The GitHub repo was created by Overleaf's GitHub sync** for an earlier Overleaf
+project (6ae4752f..., superseded 30.10.2026). A sync link cannot be removed, so the paper
+moved to an unlinked copy (the ID above). Never link the live Overleaf project to GitHub.
 
 ## What to read, and when
 
