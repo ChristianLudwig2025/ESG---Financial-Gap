@@ -27,7 +27,7 @@ Zielzeitschrift: noch offen (Entscheidung mit Christina und Heiko).
 | 1.7 | Codebook-Fragen klären: Integration, `is_quantitative`-Regel, kombinierte Domänen | Christian, Heiko | Regeln im Codebook, Daten entsprechend codiert |
 | 1.8 | Inter-Rater-Reliabilität: 15 % doppelt codieren, Kappa/Alpha | Hiwis, Heiko | Kennzahlen für die Methodensektion |
 | 1.9 | Kontrollvariablen 2022-2024 aus Eikon per ISIN (Umsatz, Verschuldung, Branche, ESG-Scores) | Skript, Lauf an Eikon-Rechner | für jedes Firmenjahr vorhanden |
-| 1.10 | `2_1` auf die gemeinsame Datei umstellen (statt der vier Einzelblätter) | Claude/Heiko | Pipeline liest nur noch die Masterdatei |
+| 1.10 | `2_1` auf die gemeinsame Datei umstellen | erledigt | Pipeline liest die Masterdatei |
 
 ### Phase 2: Replikation FY2024 in Python
 

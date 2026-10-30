@@ -20,8 +20,8 @@ Den Gesamtplan findest du in `claude/PROJECT_PLAN.md`.
 | Offene Fragen | `claude/OPEN_ISSUES.md` |
 | Was welches Skript macht | `claude/pipeline_map.md` |
 
-Daten liegen nicht auf GitHub. Sie enthalten lizenzierte Refinitiv-Variablen. Die Daten bekommst
-du direkt von Christian (Weg noch festlegen, z. B. Nextcloud).
+Daten liegen nicht auf GitHub. Sie enthalten lizenzierte Refinitiv-Variablen. Die geteilte Kopie
+liegt in der Hessenbox im Ordner "ESG - Financial Gap" (next.hessenbox.de).
 
 ## Die gemeinsame Rohdatendatei
 
@@ -35,8 +35,13 @@ Drei Blätter:
 - **Legende:** Bedeutung der Spalten.
 
 Ab jetzt wird **nur noch diese Datei** korrigiert und ergänzt. Das Skript `2_2` überschreibt sie
-nicht, wenn sie existiert. Noch offen ist, die Pipeline (`2_1`) so umzustellen, dass sie diese
-Datei liest statt der vier Einzelblätter (Projektplan 1.10).
+nicht, wenn sie existiert, und `2_1` liest sie automatisch, sobald sie da ist.
+
+Konvention in der Spalte `goal`:
+- **"keine Ziele offengelegt"**: Firmenjahr ohne offengelegte Ziele.
+- **leer**: Platzhalter, noch zu erheben. Beim Erheben die Zeile ausfüllen und für jedes
+  weitere Ziel eine Zeile darunter einfügen (Firma, Jahr, ISIN übernehmen).
+- Nach jeder Korrektur den Text in `review` löschen.
 
 ## Vorläufige Ergebnisse (vor Korrekturen, ohne MDAX 2025)
 
@@ -64,7 +69,7 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
       auch für finanzielle Ziele?), strenge `is_quantitative`-Regel auch für 2024?,
       kombinierte Domänen ("E,S,G").
 - [ ] **Zielzeitschrift** festlegen.
-- [ ] **Datenablage** für Heiko (Nextcloud o. Ä.).
+- [x] Datenablage: Hessenbox "ESG - Financial Gap".
 
 ### Daten (Hiwis, in der gemeinsamen Datei)
 - [ ] Spalte `review` abarbeiten, u. a.: negative Erreichungswerte (ABOUT YOU EBITDA -1,32;
@@ -77,7 +82,7 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
 - [ ] 15 % doppelt codieren (Inter-Rater-Reliabilität).
 
 ### Code
-- [ ] `2_1` auf die gemeinsame Datei umstellen.
+- [x] `2_1` liest die gemeinsame Datei.
 - [ ] Eikon-Skript für Kontrollvariablen je Firmenjahr (per ISIN).
 - [ ] Python-Replikation FY2024 (Tabellen 1-7, A1-A9), dann generierte Tabellen nach Overleaf.
 - [ ] Panel-Analysen laut Projektplan Phase 3.
