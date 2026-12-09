@@ -10,11 +10,15 @@ Two variants of the clustered standard errors:
                 position (see estimation.r_cluster_ids). Purpose: prove the port is exact.
   * "corrected" clusters each target by its own firm. This is the version to use from now on.
 Coefficients, N and R2 are the same in both variants; only SEs and stars differ.
+A third variant, "eikon", uses correct clusters AND replaces the SSRN controls (revenue,
+leverage, industry) by the Eikon controls of 2_build/2_3 (the SSRN controls contain errors,
+see claude/OPEN_ISSUES.md). Same targets, samples and formulas.
 
 Reads:  1_data/raw/fy2024/Analysis_goal_achievement.xlsx (sheet "Ziele")
+        1_data/raw/controls/controls_firm_year.csv, 1_data/processed/targets_panel.parquet
         Latex-Dateien/tables/**/*.tex   (the STATIC SSRN transcriptions, for the comparison)
-Writes: 7_output/tables/ssrn_fy2024/{ssrn,corrected}/<same names as the paper tables>.tex
-        7_output/tables/ssrn_fy2024/coefficients_ssrn_vs_corrected.csv
+Writes: 7_output/tables/ssrn_fy2024/{ssrn,corrected,eikon}/<same names as the paper tables>.tex
+        7_output/tables/ssrn_fy2024/coefficients_by_variant.csv
         7_output/tables/ssrn_fy2024/replication_report.txt
 Checks: every number of every generated "ssrn" table equals the SSRN transcription, except
         the known transcription issues listed in KNOWN_DIFFERENCES; the run stops otherwise.
@@ -93,7 +97,7 @@ CTRL = f"mdax + sdax + {FE_IND} + log_revenue_2023 + leverage_2023"
 CTRL_NOIDX = f"{FE_IND} + log_revenue_2023 + leverage_2023"
 FIRM = "company"
 
-VARIANTS = ["ssrn", "corrected"]
+VARIANTS = ["ssrn", "corrected", "eikon"]   # "eikon": corrected clusters + Eikon controls
 
 
 def run(kind, formula, data, full, variant):
@@ -129,9 +133,52 @@ fin_df = df[df["esg"] == 0]
 
 
 # =============================================================================
+# 1b. Same targets with the Eikon controls (variant "eikon")
+# =============================================================================
+# The SSRN controls have errors (OPEN_ISSUES.md, 09.12.2026): DHL/Telekom and Fresenius/FMC
+# swapped, 15 firms with a non-calendar fiscal year not lagged. Variant "eikon" replaces
+# revenue_2023, leverage_2023 and branche by the Eikon values of fiscal year 2023 (lagged one
+# year, TRBC economic sector) from 2_build/2_3. The column names stay, so every formula and
+# sample rule is unchanged; only the control values differ.
+CONTROLS_FILE = cfg.DATA_RAW / "controls" / "controls_firm_year.csv"
+ctrl = pd.read_csv(CONTROLS_FILE, encoding="utf-8-sig")
+ctrl = ctrl[ctrl["year"] == 2024]
+assert ctrl["isin"].is_unique, "controls file: duplicated ISIN for 2024"
+panel24 = pd.read_parquet(cfg.DATA_PROCESSED / "targets_panel.parquet")
+panel24 = panel24[(panel24["year"] == 2024) & panel24["isin"].notna()]
+isin_of = (panel24.assign(firm=panel24["firm"].astype(str).str.strip())
+           .drop_duplicates("firm").set_index("firm")["isin"])
+df_eikon = df.drop(columns=["revenue_2023", "leverage_2023", "log_revenue_2023", "branche"])
+df_eikon["isin"] = df_eikon["company"].map(isin_of)
+df_eikon = df_eikon.merge(
+    ctrl[["isin", "revenue_lag", "leverage_lag", "log_revenue_lag", "branche"]]
+    .rename(columns={"revenue_lag": "revenue_2023", "leverage_lag": "leverage_2023",
+                     "log_revenue_lag": "log_revenue_2023"}),
+    on="isin", how="left", validate="m:1")
+assert len(df_eikon) == len(df), "Eikon merge changed the number of targets"
+assert list(df_eikon["company"]) == list(df["company"]), "Eikon merge changed the row order"
+no_isin = sorted(df_eikon.loc[df_eikon["isin"].isna(), "company"].unique())
+no_ctrl = sorted(df_eikon.loc[df_eikon["isin"].notna() & df_eikon["log_revenue_2023"].isna(),
+                              "company"].unique())
+say(f"Variant 'eikon': read {CONTROLS_FILE.name}, 2024 controls for {len(ctrl)} ISINs. "
+    f"Firms without ISIN: {no_isin}; with ISIN but without Eikon revenue: {no_ctrl}")
+say(f"   targets with complete controls: SSRN {df[['log_revenue_2023', 'leverage_2023']].notna().all(axis=1).sum()}, "
+    f"Eikon {df_eikon[['log_revenue_2023', 'leverage_2023', 'branche']].notna().all(axis=1).sum()} of {len(df)}")
+assert "Industrials" in set(df_eikon["branche"]), "reference industry missing in the Eikon sectors"
+n_sector_changed = (df_eikon["branche"] != df["branche"]).groupby(df["company"]).first().sum()
+say(f"   firms whose sector differs from the SSRN file: {n_sector_changed}")
+# Firms without Eikon controls drop from every model with controls (as R drops missing revenue).
+# Rows must be dropped only where R would drop them, so missing values stay NaN here.
+
+
+# =============================================================================
 # 2. Regression tables, per variant
 # =============================================================================
-def build_tables(v):
+def build_tables(v, df):
+    """All regression tables on data `df` (the SSRN file, or the same targets with Eikon
+    controls). Variant 'ssrn' uses R's cluster assignment, every other variant firm clusters."""
+    esg_df = df[df["esg"] == 1]
+    fin_df = df[df["esg"] == 0]
     T = {}
     # ---- Table 2 (04_main_results.R: m_t2_*, m_t3A_*) ----------------------------------
     f_base = f"esg + {CTRL}"
@@ -455,7 +502,7 @@ common = {"tab_descriptives.tex": descriptives_table(),
 coef_rows = []
 results = {}
 for v in VARIANTS:
-    tables = build_tables(v)
+    tables = build_tables(v, df_eikon if v == "eikon" else df)
     outdir = OUT / v
     (outdir / "appendix").mkdir(parents=True, exist_ok=True)
     written = dict(common)
@@ -478,7 +525,7 @@ for v in VARIANTS:
 # Compare every number with the SSRN transcription in Latex-Dateien/tables (STATIC files).
 say("\nComparison with the SSRN tables (number by number, incl. stars):")
 fail = []
-for v in VARIANTS:
+for v in ["ssrn", "corrected"]:     # "eikon" has other controls, so other coefficients
     say(f"  variant '{v}':")
     for name in sorted(results[v]):
         static_tex = (cfg.TABLES_DIR / name).read_text(encoding="utf-8")
@@ -500,14 +547,19 @@ for v in VARIANTS:
 coefs = pd.DataFrame(coef_rows)
 wide = coefs.pivot_table(index=["table", "panel", "column", "term"], columns="variant",
                          values=["coef", "se", "p"])
-assert len(wide) == len(coefs) / 2, "duplicate (table, panel, column, term) keys"
+assert len(wide) == len(coefs) / len(VARIANTS), "duplicate (table, panel, column, term) keys"
 wide.columns = [f"{a}_{b}" for a, b in wide.columns]
 wide = wide.reset_index()
 assert np.allclose(wide["coef_ssrn"], wide["coef_corrected"]), "coefficients differ between variants"
 wide["se_ratio"] = wide["se_corrected"] / wide["se_ssrn"]
 sig = lambda p: (p < 0.10).astype(int) + (p < 0.05).astype(int) + (p < 0.01).astype(int)
-wide["stars_ssrn"], wide["stars_corrected"] = sig(wide["p_ssrn"]), sig(wide["p_corrected"])
-wide.to_csv(OUT / "coefficients_ssrn_vs_corrected.csv", index=False, encoding="utf-8-sig")
+for v in VARIANTS:
+    wide[f"stars_{v}"] = sig(wide[f"p_{v}"])
+nobs = coefs.pivot_table(index=["table", "panel", "column", "term"], columns="variant", values="nobs")
+wide["nobs_corrected"] = nobs["corrected"].values
+wide["nobs_eikon"] = nobs["eikon"].values
+OUT_COEFS = OUT / "coefficients_by_variant.csv"
+wide.to_csv(OUT_COEFS, index=False, encoding="utf-8-sig")
 changed = wide[wide["stars_ssrn"] != wide["stars_corrected"]]
 say(f"\nCorrected vs SSRN clustering: SE ratio median {wide['se_ratio'].median():.2f}, "
     f"range {wide['se_ratio'].min():.2f}-{wide['se_ratio'].max():.2f}. "
@@ -517,7 +569,26 @@ for _, r in changed.iterrows():
         f"coef {r.coef_ssrn:7.3f}  SE {r.se_ssrn:.3f} -> {r.se_corrected:.3f}  "
         f"stars {r.stars_ssrn} -> {r.stars_corrected}")
 
-say(f"\nWrote {OUT / 'coefficients_ssrn_vs_corrected.csv'}")
+# Eikon controls vs SSRN controls, both with correct firm clustering.
+d_coef = (wide["coef_eikon"] - wide["coef_corrected"]).abs()
+changed_e = wide[wide["stars_eikon"] != wide["stars_corrected"]]
+sign_flip = wide[np.sign(wide["coef_eikon"]) != np.sign(wide["coef_corrected"])]
+say(f"\nEikon vs SSRN controls (both corrected clustering): |coef change| median {d_coef.median():.3f}, "
+    f"max {d_coef.max():.3f}; N per model {int(wide['nobs_corrected'].min())}-{int(wide['nobs_corrected'].max())}"
+    f" -> {int(wide['nobs_eikon'].min())}-{int(wide['nobs_eikon'].max())}; "
+    f"sign changes: {len(sign_flip)}; significance level changes for {len(changed_e)} of {len(wide)}:")
+for _, r in changed_e.iterrows():
+    say(f"    {r.table:40s} {r.panel[:28]:28s} col {r.column} {r.term:28s} "
+        f"coef {r.coef_corrected:7.3f} -> {r.coef_eikon:7.3f}  SE {r.se_corrected:.3f} -> {r.se_eikon:.3f}  "
+        f"stars {r.stars_corrected} -> {r.stars_eikon}")
+esg_rows = wide[wide["term"].isin(["ESG target", "ESG"])]
+say("\nESG main effects, three variants (coef / stars):")
+for _, r in esg_rows.iterrows():
+    say(f"    {r.table:40s} {r.panel[:28]:28s} col {r.column}: "
+        f"ssrn {r.coef_ssrn:6.3f}{'*' * r.stars_ssrn:3s}  corrected {r.coef_corrected:6.3f}{'*' * r.stars_corrected:3s}  "
+        f"eikon {r.coef_eikon:6.3f}{'*' * r.stars_eikon:3s}  (N {int(r.nobs_corrected)} -> {int(r.nobs_eikon)})")
+
+say(f"\nWrote {OUT_COEFS}")
 (OUT / "replication_report.txt").write_text("\n".join(log), encoding="utf-8")
 say(f"Wrote {OUT / 'replication_report.txt'}")
 if fail:

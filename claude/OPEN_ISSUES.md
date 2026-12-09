@@ -69,8 +69,15 @@ leverage = total debt / total assets x 100, sector = TRBC economic sector. The m
 - Qiagen, W&W: revenue differs (restatement). Deutsche Beteiligungs AG: no SSRN revenue
   (so it drops from every regression with controls).
 Proposal: use the Eikon controls of `controls_firm_year.csv` for all years, including
-FY2024, so the panel has one definition; rerun the FY2024 tables as a robustness check and
-report that results do not depend on it (to be checked). Leverage of banks and insurers
+FY2024, so the panel has one definition.
+**Checked 09.12.2026** (`3_1`, variant `eikon` = corrected clusters + Eikon controls, vs
+`corrected`): N 698 -> 696 (Friedrich Vorwerk and MBB have no ISIN match, they were no index
+members at the start of 2024). Coefficients move little (median |change| 0.015, max 0.18).
+Every ESG main effect keeps its significance level (e.g. Table 2: 1.259***, 0.902***,
+0.137***). Stars change for 7 of 90 coefficients, none of them an ESG main effect: Table 2
+col 3 MDAX * -> **, SDAX ** -> ***; Table 4 Input (A: * -> **, B: n.s. -> *); A4 Output
+** -> *; A1 B SDAX *** -> **; Table 6 LTI * -> n.s. The 7 sign changes are all coefficients
+near zero, n.s. in both. So the findings do not depend on the control errors. Leverage of banks and insurers
 (debt / assets) is not comparable to industrial firms; consider a financials dummy or
 dropping leverage for them.
 

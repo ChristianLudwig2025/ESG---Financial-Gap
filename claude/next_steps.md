@@ -17,9 +17,13 @@
 3. Done 09.12.2026: Eikon controls per firm-year (`2_build/2_3`). The SSRN controls have
    errors (two swaps, 15 firms not lagged; `OPEN_ISSUES.md`). Next: decide whether FY2024
    uses the Eikon controls too, then merge the controls in the panel analyses.
+   Checked: FY2024 with Eikon controls gives the same findings (`3_1`, variant `eikon`).
 4. Done 09.12.2026: Python replication of FY2024 (`3_main/3_1`). Found a cluster bug in the
    SSRN SEs (see `OPEN_ISSUES.md`). Next: decide on corrected SEs, then generated tables to
    Overleaf (variant `corrected`).
 5. Panel analyses (`PROJECT_PLAN.md` phase 3).
 
-Full to-do list: `HANDOVER_Heiko.md`. Plan: `PROJECT_PLAN.md`.
+Plan for the paper (09.12.2026): `PROJECT_PLAN.md`: phase 0 decisions, phase 1 data check
+(validation script 2_4, review column, index membership, missing firm-years, new variables,
+double-coding, data freeze), phase 2 analyses, phase 3 paper.
+Full to-do list: `HANDOVER_Heiko.md`.
