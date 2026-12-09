@@ -14,7 +14,9 @@
 
 1. Decisions with Christina and Heiko: FY2024 sample, codebook rules, journal, data sharing.
 2. Switch `2_1` to read the master Excel (once the coders work in it).
-3. Eikon script for firm controls per firm-year (by ISIN).
+3. Done 09.12.2026: Eikon controls per firm-year (`2_build/2_3`). The SSRN controls have
+   errors (two swaps, 15 firms not lagged; `OPEN_ISSUES.md`). Next: decide whether FY2024
+   uses the Eikon controls too, then merge the controls in the panel analyses.
 4. Done 09.12.2026: Python replication of FY2024 (`3_main/3_1`). Found a cluster bug in the
    SSRN SEs (see `OPEN_ISSUES.md`). Next: decide on corrected SEs, then generated tables to
    Overleaf (variant `corrected`).

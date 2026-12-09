@@ -83,7 +83,11 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
 
 ### Code
 - [x] `2_1` liest die gemeinsame Datei.
-- [ ] Eikon-Skript für Kontrollvariablen je Firmenjahr (per ISIN).
+- [x] Eikon-Skript für Kontrollvariablen je Firmenjahr (per ISIN): `Codes/2_build/2_3_download_controls.py`
+      (09.12.2026, läuft nur von Hand am Eikon-Rechner). Umsatz, Verschuldung, TRBC-Sektor,
+      ESG-Scores und CO2 (Scope 1/2) für FY2021-2025, verzögert je Firmenjahr; 492 von 494
+      Firmenjahren vollständig. Der Abgleich fand Fehler in den SSRN-Kontrollvariablen
+      (DHL/Telekom und Fresenius/FMC vertauscht, 15 Firmen nicht verzögert), siehe `OPEN_ISSUES.md`.
 - [x] Python-Replikation FY2024 (Tabellen 1-7, A1-A9): `Codes/3_main/3_1_ssrn_replication_fy2024.py`
       (09.12.2026). **Wichtig:** Die SSRN-Standardfehler beruhen auf einer falschen
       Cluster-Zuordnung im R-Code. Korrigiert ändern sich die Sterne bei 10 von 90 Koeffizienten.

@@ -26,7 +26,7 @@ Zielzeitschrift: noch offen (Entscheidung mit Christina und Heiko).
 | 1.6 | Fehlende Firmenjahre erheben: MDAX 2025 (46), weitere 28 Platzhalter | Hiwis | keine Zeile "NOCH ZU ERHEBEN" |
 | 1.7 | Codebook-Fragen klären: Integration, `is_quantitative`-Regel, kombinierte Domänen | Christian, Heiko | Regeln im Codebook, Daten entsprechend codiert |
 | 1.8 | Inter-Rater-Reliabilität: 15 % doppelt codieren, Kappa/Alpha | Hiwis, Heiko | Kennzahlen für die Methodensektion |
-| 1.9 | Kontrollvariablen 2022-2024 aus Eikon per ISIN (Umsatz, Verschuldung, Branche, ESG-Scores) | Skript, Lauf an Eikon-Rechner | für jedes Firmenjahr vorhanden |
+| 1.9 | Kontrollvariablen 2022-2024 aus Eikon per ISIN (Umsatz, Verschuldung, Branche, ESG-Scores) | **erledigt 09.12.2026** (Skript `2_3`) | 492 von 494 Firmenjahren; Fehler der SSRN-Kontrollvariablen in `OPEN_ISSUES.md` |
 | 1.10 | `2_1` auf die gemeinsame Datei umstellen | erledigt | Pipeline liest die Masterdatei |
 
 ### Phase 2: Replikation FY2024 in Python

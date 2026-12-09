@@ -51,6 +51,29 @@ Tables A8, A9 and the Poisson A7 were not affected (clusters aligned there).
   (third decimal only, never changes stars). Cause not identified.
 
 
+## DECISION NEEDED: errors in the SSRN control variables (found 09.12.2026)
+`2_build/2_3_download_controls.py` downloads the controls from Eikon and compares them with
+`revenue_2023`, `leverage_2023`, `branche` of the FY2024 file (152 firms). Revenue matches
+for 130 (within 1 %), leverage for 127 (within 0.5 pp), sector for 149. The SSRN revenue
+field is "Revenue from Business Activities - Total" (exact for banks and insurers too),
+leverage = total debt / total assets x 100, sector = TRBC economic sector. The mismatches:
+- **Two row swaps:** DHL and Deutsche Telekom carry each other's revenue, leverage and
+  sector (DHL "Technology", Telekom "Industrials"); Fresenius SE and Fresenius Medical Care
+  carry each other's revenue and leverage.
+- **Not lagged for 15 firms with a non-calendar fiscal year** (Siemens, Siemens Energy,
+  Siemens Healthineers, Infineon, ThyssenKrupp, TK Nucera, TUI, Stabilus, Carl Zeiss Meditec,
+  Schott Pharma, KWS, Suedzucker, Hornbach, Heidelberger Druck, BVB): the SSRN file has the
+  fiscal year ending in 2024, the paper says controls are lagged by one year.
+- 12 firms: revenue right, leverage differs (Eikon restated total debt; largest:
+  Flatexdegiro 2.5 vs 81.9, Deutsche Boerse 3.7 vs 10.0, Carl Zeiss Meditec, Stabilus).
+- Qiagen, W&W: revenue differs (restatement). Deutsche Beteiligungs AG: no SSRN revenue
+  (so it drops from every regression with controls).
+Proposal: use the Eikon controls of `controls_firm_year.csv` for all years, including
+FY2024, so the panel has one definition; rerun the FY2024 tables as a robustness check and
+report that results do not depend on it (to be checked). Leverage of banks and insurers
+(debt / assets) is not comparable to industrial firms; consider a financials dummy or
+dropping leverage for them.
+
 ## Raw data received 30.10.2026: findings of the first check
 Files: `Rohdaten/SDAX_2025 (1).xlsx` (Bennet: SDAX 2025, DAX/MDAX/SDAX 2023) and
 `Rohdaten/Analysis_goal_achievement.xlsx` (Simon: DAX 2025; its Ziele2024 = SSRN data, identical).
