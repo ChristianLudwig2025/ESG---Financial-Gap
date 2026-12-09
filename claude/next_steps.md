@@ -21,7 +21,7 @@
 4. Done 09.12.2026: Python replication of FY2024 (`3_main/3_1`). Found a cluster bug in the
    SSRN SEs (see `OPEN_ISSUES.md`). Next: decide on corrected SEs, then generated tables to
    Overleaf (variant `corrected`).
-5. Panel analyses (`PROJECT_PLAN.md` phase 3).
+5. Data check first (`PROJECT_PLAN.md` phase 1), then panel analyses (phase 2).
 
 Plan for the paper (09.12.2026): `PROJECT_PLAN.md`: phase 0 decisions, phase 1 data check
 (validation script 2_4, review column, index membership, missing firm-years, new variables,
