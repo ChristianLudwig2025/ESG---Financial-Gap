@@ -15,7 +15,9 @@
 1. Decisions with Christina and Heiko: FY2024 sample, codebook rules, journal, data sharing.
 2. Switch `2_1` to read the master Excel (once the coders work in it).
 3. Eikon script for firm controls per firm-year (by ISIN).
-4. Python replication of FY2024 (Tables 1-7, A1-A9), generated tables to Overleaf.
+4. Done 09.12.2026: Python replication of FY2024 (`3_main/3_1`). Found a cluster bug in the
+   SSRN SEs (see `OPEN_ISSUES.md`). Next: decide on corrected SEs, then generated tables to
+   Overleaf (variant `corrected`).
 5. Panel analyses (`PROJECT_PLAN.md` phase 3).
 
 Full to-do list: `HANDOVER_Heiko.md`. Plan: `PROJECT_PLAN.md`.

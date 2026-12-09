@@ -84,7 +84,12 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
 ### Code
 - [x] `2_1` liest die gemeinsame Datei.
 - [ ] Eikon-Skript für Kontrollvariablen je Firmenjahr (per ISIN).
-- [ ] Python-Replikation FY2024 (Tabellen 1-7, A1-A9), dann generierte Tabellen nach Overleaf.
+- [x] Python-Replikation FY2024 (Tabellen 1-7, A1-A9): `Codes/3_main/3_1_ssrn_replication_fy2024.py`
+      (09.12.2026). **Wichtig:** Die SSRN-Standardfehler beruhen auf einer falschen
+      Cluster-Zuordnung im R-Code. Korrigiert ändern sich die Sterne bei 10 von 90 Koeffizienten.
+      Kein ESG-Haupteffekt verliert an Signifikanz. Die ESG x MDAX/SDAX-Interaktionen (Tabelle 2)
+      werden insignifikant. Details und weitere Tabellenfehler in `OPEN_ISSUES.md`.
+- [ ] Entscheidung korrigierte Standardfehler, dann generierte Tabellen nach Overleaf.
 - [ ] Panel-Analysen laut Projektplan Phase 3.
 
 ### Paper

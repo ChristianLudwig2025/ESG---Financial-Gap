@@ -21,12 +21,34 @@ Flag every preliminary panel result; also run each analysis on DAX+SDAX only.
 Michaely et al. (2024) cited in Section 2, absent from every reference list. Six entries
 marked `% VERIFY` in `Latex-Dateien/library.bib`.
 
-## Paper: Table A6 clustering level
-Not stated in the SSRN version. Settle with the replication.
+## DECISION NEEDED: SSRN standard errors use wrong clusters (found 09.12.2026)
+The R helper `vcovCL_firm_HC1` (`Replication_package/code/02_helpers.R`) took the row names
+of `model.frame()` as positions into the data it was given. After `dplyr::filter()` the row
+names restart at 1, so in every model estimated on a filtered subset (all main models: only
+targets with reported achievement) target i got the firm of row i of the UNFILTERED data.
+Proof: `3_main/3_1_ssrn_replication_fy2024.py` reproduces every SSRN SE only with this
+misassignment (variant `ssrn`). Correct firm clustering (variant `corrected`):
+coefficients, N and R2 unchanged; SEs change by factor 0.85-1.36; significance changes for
+10 of 90 reported coefficients (list in `7_output/tables/ssrn_fy2024/replication_report.txt`).
+No ESG main-effect coefficient loses significance (achievement indicator: 1 % in Tables 2,
+6, 7, A8 in both variants; Table 2 col 2 gains: *** instead of **). Losses: ESG x MDAX/SDAX in the
+intensity model (Table 2 col 4) no longer significant, MDAX in Table 2 col 1 no longer
+significant. Further gain: Input in A4 (*).
+Proposal: use the corrected SEs in every future version; tell readers in the next version.
+Tables A8, A9 and the Poisson A7 were not affected (clusters aligned there).
 
-## Paper: Table A9 standard errors
-Restored from Excel's misparse of German "(3,619)" as -3619: (3.619), (4.081), 9.708,
-(6.200), (1.144). Confirm with the replication.
+## Paper: errors in the SSRN tables found by the replication (09.12.2026)
+- Stars contradicting the printed coefficient/SE: Table 3 (-0.953, prints **, is ***),
+  Table 7 (0.145, prints *, is **), Table A6 (-0.747, prints *, is **; 2.285, prints **, is ***).
+- Table A1: the four R2 values do not belong to the reported models (correct: 0.036, 0.079,
+  0.070, 0.092); coefficients and N are right.
+- Table A8: N = 689 in the SSRN version, 698 on the data file; coefficients differ. Not
+  reproducible, probably computed on an earlier data version.
+- Table A9: the restored SEs (3.619, 4.081, 9.708, 6.200, 1.144) are confirmed (Python
+  3.623, 4.085, 6.206, 1.145: within the SE tolerance).
+- Table A6 clustering: firm level, as everywhere (same cluster misassignment as above).
+- SEs in general: R's sandwich gives SEs up to ~1.3 % smaller than the CR1 formula in Python
+  (third decimal only, never changes stars). Cause not identified.
 
 
 ## Raw data received 30.10.2026: findings of the first check

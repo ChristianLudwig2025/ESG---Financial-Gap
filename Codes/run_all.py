@@ -17,6 +17,7 @@ CODES = Path(__file__).resolve().parent
 PIPELINE = [
     "2_build/2_1_load_targets.py",
     "2_build/2_2_build_master_file.py",
+    "3_main/3_1_ssrn_replication_fy2024.py",
 ]
 
 if not PIPELINE:

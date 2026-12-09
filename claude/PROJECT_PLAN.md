@@ -33,9 +33,10 @@ Zielzeitschrift: noch offen (Entscheidung mit Christina und Heiko).
 
 | # | Aufgabe | Fertig, wenn |
 |---|---|---|
-| 2.1 | R-Pipeline (`Replication_package/code/`) nach Python portieren, Tabellen 1-7, A1-A9 | jede Zahl gleich der SSRN-Fassung |
-| 2.2 | Generierte Tabellen ersetzen die statischen in Overleaf | `output_spec.md`: alle Status GENERATED |
-| 2.3 | Tabelle A9 (Standardfehler) und A6 (Clustering) bestätigen | Werte aus dem Skript |
+| 2.1 | R-Pipeline (`Replication_package/code/`) nach Python portieren, Tabellen 1-7, A1-A9 | **erledigt 09.12.2026** (`3_main/3_1`): alle Zahlen reproduziert bis auf dokumentierte Fehler der SSRN-Fassung (`OPEN_ISSUES.md`) |
+| 2.2 | Entscheidung: korrigierte Standardfehler (Cluster-Fehler im R-Code) | Christian, Christina, Heiko |
+| 2.3 | Generierte Tabellen (Variante `corrected`) ersetzen die statischen in Overleaf | `output_spec.md`: alle Status GENERATED |
+| 2.4 | Tabelle A9 (Standardfehler) und A6 (Clustering) bestätigen | erledigt 09.12.2026 |
 
 ### Phase 3: Panel-Analysen
 
