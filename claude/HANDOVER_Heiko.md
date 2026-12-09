@@ -94,7 +94,11 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
       Kein ESG-Haupteffekt verliert an Signifikanz. Die ESG x MDAX/SDAX-Interaktionen (Tabelle 2)
       werden insignifikant. Details und weitere Tabellenfehler in `OPEN_ISSUES.md`.
 - [ ] Entscheidung korrigierte Standardfehler, dann generierte Tabellen nach Overleaf.
-- [ ] Panel-Analysen laut Projektplan Phase 3.
+- [x] Prüfskript `Codes/2_build/2_4_validate_master.py` (09.12.2026): prüft die Masterdatei, schreibt
+      `Rohdaten_final/Pruefliste_<Stand>_geprueft_<Datum>.xlsx` (Blatt "Je Zeile" = Text für `review`).
+      Ablauf für die Hiwis: Fehler zuerst, dann Pruefen; "Entscheidung" erst nach Phase 0. Nach Korrekturen
+      Skript neu laufen lassen. Erster Lauf: 273 Fehler, 748 Pruefen, 1.297 Entscheidung.
+- [ ] Panel-Analysen laut Projektplan Phase 2 (erst nach dem Einfrieren der Daten).
 
 ### Paper
 - [ ] Michaely et al. (2024) ergänzen, `% VERIFY`-Einträge in `library.bib` prüfen.
