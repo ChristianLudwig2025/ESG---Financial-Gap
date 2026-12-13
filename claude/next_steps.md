@@ -1,5 +1,15 @@
 # Next steps
 
+## Nachricht von Heiko an Christian (13.12.2026)
+
+- Heiko hat die ESG-Datendatei (Masterdatei) bereinigt und einige Lücken gefüllt. Der
+  aktuelle Stand liegt in der Hessenbox ("ESG - Financial Gap").
+- Offen: Es fehlen noch Daten zu einigen Unternehmen. Die Formatierung muss noch
+  vereinheitlicht werden. Beispiel: 110 % Zielerreichung steht teils als "110%", teils als
+  1.1 und teils als "1,1" in der Datei.
+- Heiko kann unter der Woche abends zwischendurch weiterarbeiten und sonst auf jeden Fall
+  am nächsten Wochenende.
+
 ## Where we stand (30.10.2026)
 
 - Paper: LaTeX rebuild of SSRN 6469820 in Overleaf (`../overleaf_paper/`), tables still STATIC.
