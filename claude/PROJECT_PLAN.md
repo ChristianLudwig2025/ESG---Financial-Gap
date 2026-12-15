@@ -1,6 +1,6 @@
 # Projektplan: ESG-Financial Gap (Panel 2023-2025)
 
-Stand: 09.12.2026. Paper: "How Challenging Are ESG Targets in Executive Compensation?
+Stand: 15.12.2026 (Zeitplan ergänzt). Paper: "How Challenging Are ESG Targets in Executive Compensation?
 The ESG-Financial Performance Gap" (Bannier, Ludwig, Mussmann; SSRN 6469820).
 
 ## Ziel
@@ -91,7 +91,18 @@ Phase 0 (Entscheidungen) -> 1.1 Prüfskript -> 1.2-1.6 Hiwis (ein Durchgang je F
 1.9 -> analysis_plan.md -> 2.1-2.6 -> 2.7 -> Phase 3
 ```
 
-Termine: noch festzulegen (Abstimmung mit Christina und Heiko, Kapazität der Hiwis).
+## Zeitplan (Stand 15.12.2026)
+
+| Wann | Was | Wer | Fertig, wenn |
+|---|---|---|---|
+| **diese Woche, bis So 20.12.2026** | **Rohdatendatei fertig** (Phase 1): fehlende Firmenjahre erheben (Blöcke "NEU 2_6" im Stand 2026-12-15), Fehler aus der Prüfliste korrigieren (1.2 bis 1.5), Entscheidungen 0.1 (Stichtag) und 0.2 (Codebook) treffen, Datenstand einfrieren (1.9) | Christian (fehlende Werte), Heiko (Korrekturen), Entscheidungen Christian/Christina/Heiko | `2_4` meldet keine Fehler mehr; eingefrorener Stand in der Hessenbox |
+| nächste Woche, 21.12. bis 27.12.2026 | **Analysen** (Phase 2): Kontrollvariablen neu laden (1.8), `analysis_plan.md`, dann 2.1 bis 2.6 auf dem eingefrorenen Stand | Christian | Tabellen aus Skripten; Befunde in `OPEN_ISSUES.md`/`next_steps.md` |
+| danach (ab KW 1/2027) | **Paper umschreiben und verbessern** (Phase 3) auf Grundlage der neuen Ergebnisse | Christian, Christina, Heiko | Fassung zur gemeinsamen Durchsicht |
+
+Offen und nicht im Wochenplan: die Stichprobenprüfung mit 15 % Doppelcodierung (1.7) und die
+neuen Variablen (1.6, z. B. Zielwert, Vorjahres-Istwert). Sie laufen parallel oder nach dem
+Einfrieren als Korrektur mit neuem Stand. Die Fälle "Entscheidung" in der Prüfliste (1.417)
+lassen sich erst nach 0.1 und 0.2 auflösen.
 
 ## Arbeitsweise
 
