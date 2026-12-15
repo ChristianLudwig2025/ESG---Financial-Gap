@@ -103,7 +103,7 @@ Phase 0 (Entscheidungen) -> 1.1 Prüfskript -> 1.2-1.6 Hiwis (ein Durchgang je F
 
 | Wann | Was | Wer | Fertig, wenn |
 |---|---|---|---|
-| **diese Woche, bis So 20.12.2026** | **Rohdatendatei fertig** (Phase 1): fehlende Firmenjahre erheben (Blöcke "NEU 2_6" im Stand 2026-12-15), Fehler aus der Prüfliste korrigieren (1.2 bis 1.5), Entscheidung 0.2 (Codebook) treffen (0.1 Stichtag: entschieden, Jahresbeginn), Datenstand einfrieren (1.9) | Christian (fehlende Werte), Heiko (Korrekturen), Entscheidungen Christian/Christina/Heiko | `2_4` meldet keine Fehler mehr; eingefrorener Stand in der Hessenbox |
+| **diese Woche, bis So 20.12.2026** | **Rohdatendatei fertig** (Phase 1): fehlende Firmenjahre erheben (Blöcke "NEU 2_6" im Stand 2026-12-15), Fehler aus der Prüfliste korrigieren (1.2 bis 1.5), Entscheidung 0.2 (Codebook) treffen (0.1 Stichtag: entschieden, Jahresbeginn), Datenstand einfrieren (1.9) | Christian und Heiko je 11 der 22 offenen Firmenjahre (Aufteilung in `next_steps.md`, Spalte `coded_by`), Heiko außerdem Korrekturen, Entscheidungen Christian/Christina/Heiko | `2_4` meldet keine Fehler mehr; eingefrorener Stand in der Hessenbox |
 | nächste Woche, 21.12. bis 27.12.2026 | **Analysen** (Phase 2): Kontrollvariablen neu laden (1.8), `analysis_plan.md`, dann 2.1 bis 2.6 auf dem eingefrorenen Stand | Christian | Tabellen aus Skripten; Befunde in `OPEN_ISSUES.md`/`next_steps.md` |
 | danach (ab KW 1/2027) | **Paper umschreiben und verbessern** (Phase 3) auf Grundlage der neuen Ergebnisse | Christian, Christina, Heiko | Fassung zur gemeinsamen Durchsicht |
 

@@ -41,6 +41,51 @@
 - Sartorius 2025: Erreichung 1219 (vermutlich 1,219), bitte im Bericht prüfen.
 - Blatt "Firmenjahre" ist veraltet (wird nicht automatisch aktualisiert).
 
+## Nachricht an Heiko: offene Firmenjahre aufteilen (Christian, 15.12.2026 nachmittags)
+
+Hallo Heiko, es fehlen noch 22 Firmenjahre (102 vorbereitete Zeilen). Wir teilen sie auf, jeder
+macht 11, damit die Rohdaten bis **So 20.12.2026** fertig sind. Die Firmenjahre, bei denen
+vermutlich keine Ziele dazukommen, sind gleichmäßig verteilt (je 2).
+
+**Aktuelle Datei:** `ESG_Ziele_Panel_2023-2025_Stand_2026-12-15.xlsx.xlsx` (Christians
+Zwischenstand, Hessenbox; ersetzt den Hinweis oben "nur noch Stand 2026-12-15 bearbeiten").
+Deine Zeilen findest du mit Filter `coded_by` = "Heiko" (in `review` steht noch "NEU 2_6 ...").
+
+| Heiko (11) | Zeilen | Christian (11) | Zeilen |
+|---|---|---|---|
+| Vitesco Technologies 2023 | 6 | Suse 2023 | 6 |
+| Vitesco Technologies 2024 | 6 | Vantage Towers 2023 (2023 delistet) | 1 |
+| CompuGroup Medical 2024 | 6 | Varta 2023 | 6 |
+| Covestro 2024 | 6 | Varta 2024 | 6 |
+| IONOS 2024 | 6 | SGL Carbon 2024 | 6 |
+| MorphoSys 2024 | 4 | Encavis 2024 | 4 |
+| Grand City Properties 2024 | 3 | METRO 2024 | 7 |
+| SYNLAB 2024 | 7 | Pfeiffer Vacuum 2024 | 5 |
+| Nexus 2025 | 6 | METRO 2025 | 7 |
+| Verbio 2024 (vermutlich keine Ziele) | 1 | Sto 2024 (vermutlich keine Ziele) | 1 |
+| Verbio 2025 (vermutlich keine Ziele) | 1 | Telefonica Deutschland 2024 (vermutlich keine Ziele) | 1 |
+
+Die Zeilenzahl je Block ist geschätzt (Ziele derselben Firma im Nachbarjahr). Beim Eintragen:
+- überzählige Zeilen löschen, fehlende darunter einfügen; neue Zeilen bekommen die nächste
+  freie `goal_id` (derzeit höchste: 3213). Vorsicht beim Herunterziehen in Excel: Excel zählt
+  dabei goal_id, ISIN und Jahr hoch (ist heute bei BayWa/ADTRAN passiert, korrigiert).
+- Erreichung als Anteil eintragen (150 % = 1,5).
+- `source`: URL des Vergütungsberichts mit Seitenzahl (kein Pfad auf dem eigenen Rechner).
+- Keine Ziele oder kein Bericht: `goal` = "keine Ziele offengelegt", Grund in `comments`.
+- Jahr = Leistungsjahr des Ziels (Vorschlag, siehe `Codebook_EN_v1.1.docx`): Wer nach Zufluss
+  berichtet, zeigt im Bericht t die Ziele für t-1.
+- Wenn ein Block fertig ist, `review` leeren.
+
+**Nicht gleichzeitig in derselben Datei arbeiten**, sonst gibt es zwei Fassungen. Entweder
+nacheinander (hochladen, Bescheid sagen) oder jeder ändert in seiner Kopie nur seine eigenen
+Blöcke, dann führen wir die beiden Dateien per Skript zusammen.
+
+Heute nachmittags schon erledigt (Skripte `2_7`, `2_8`, Protokolle in `Rohdaten_final/`):
+Bennets drei BayWa-2023-Zeilen gelöscht (durch Christians Codierung ersetzt), doppelte goal_ids
+und zwei ISINs bei BayWa/ADTRAN korrigiert, drei BayWa-Erreichungen von Prozent auf Anteil.
+Außerdem hatte das Skript `2_6` heute Morgen 23 Hyperlinks in `source` auf falsche Zeilen
+verschoben (Werte waren nicht betroffen); ist behoben.
+
 ## Where we stand (30.10.2026)
 
 - Paper: LaTeX rebuild of SSRN 6469820 in Overleaf (`../overleaf_paper/`), tables still STATIC.

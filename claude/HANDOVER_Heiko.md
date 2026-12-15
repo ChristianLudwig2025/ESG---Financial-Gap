@@ -79,6 +79,8 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
 - [x] Datenablage: Hessenbox "ESG - Financial Gap".
 
 ### Daten (Hiwis, in der gemeinsamen Datei)
+- [ ] **Heiko: deine 11 offenen Firmenjahre erheben** (Filter `coded_by` = "Heiko"), bis So 20.12.2026.
+      Aufteilung und Hinweise in `next_steps.md` ("Nachricht an Heiko", 15.12.2026).
 - [ ] Spalte `review` abarbeiten, u. a.: negative Erreichungswerte (ABOUT YOU EBITDA -1,32;
       Zalando -0,1), Text statt Zahl ("97,12%%", ">100%", "Review"), fehlende Indizes
       (Linde, Software AG, DWS 2023), Porsche AG DAX 2025, 2 qualitative finanzielle Ziele 2023.
