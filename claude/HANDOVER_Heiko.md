@@ -16,7 +16,7 @@ Den Gesamtplan findest du in `claude/PROJECT_PLAN.md`.
 | Code | GitHub `ChristianLudwig2025/ESG---Financial-Gap` (privat), lokal `ESG-Financial Gap/esg_gap_repo/` |
 | **Gemeinsame Rohdatendatei** | `ESG-Financial Gap/Rohdaten_final/ESG_Ziele_Panel_2023-2025_Stand_2026-10-30.xlsx` |
 | Ursprungsdateien der Hiwis | `ESG-Financial Gap/Rohdaten/` (nicht mehr verändern) |
-| Codierregeln | `ESG-Financial Gap/Codebook_EN.docx` |
+| Codierregeln | `ESG-Financial Gap/Codebook_EN.docx` (v1.0); Entwurf mit nachverfolgten Änderungen: `Codebook_EN_v1.1.docx` (15.12.2026, siehe `PROJECT_PLAN.md` unter Phase 0) |
 | Offene Fragen | `claude/OPEN_ISSUES.md` |
 | Was welches Skript macht | `claude/pipeline_map.md` |
 
@@ -73,7 +73,8 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
       `PROJECT_PLAN.md` 0.2). Außerdem: Kostenziele (Kostenbudget, Fixkosten, Personalkosten,
       IT-Budget) als Input statt Outcome? **Vertagt (15.12.2026)**: vorerst Outcome wie bisher,
       neue Kostenziele mit Vermerk "Kandidat Input (Entscheidung 0.2)" in `comments`; betroffen
-      rund 13 Zeilen, Liste in `PROJECT_PLAN.md` 0.2.
+      rund 13 Zeilen, Liste in `PROJECT_PLAN.md` 0.2. **Entwurf `Codebook_EN_v1.1.docx` liegt vor**
+      (nachverfolgte Änderungen und Kommentare): bitte durchsehen, nach Entscheidung annehmen/ablehnen.
 - [ ] **Zielzeitschrift** festlegen.
 - [x] Datenablage: Hessenbox "ESG - Financial Gap".
 

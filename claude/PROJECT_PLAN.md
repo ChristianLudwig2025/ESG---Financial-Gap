@@ -39,6 +39,14 @@ entschieden sein. Wer: Christian, Christina, Heiko.
 | 0.5 | Zielzeitschrift (beeinflusst Umfang und Schwerpunkt) | Liste mit aktuellem VHB-Ranking abgleichen |
 | 0.6 | Prüfprotokoll für die Hiwis: wer prüft was, Quelle immer Vergütungsbericht mit Seitenzahl | Vorlage von Christian/Heiko |
 
+**Codebook-Entwurf v1.1 (15.12.2026):** `ESG-Financial Gap/Codebook_EN_v1.1.docx`, neben v1.0, mit
+nachverfolgten Änderungen (Autor "Claude") und 9 Kommentaren, die je Änderung sagen, ob sie entschieden,
+vorgeschlagen oder vertagt ist. Inhalt: Stichtag Jahresbeginn (0.1, entschieden, Eikon-Liste vom
+ersten Handelstag, 2. Januar), `year` = Leistungsjahr (0.2, Vorschlag, offene Frage zu LTI-Tranchen),
+Kostenziele vorerst Outcome mit Vermerk (0.2, vertagt), Erreichung und Gewichte als Anteil (Angleichung
+an die Daten seit `2_5`), `goal_id` nie neu nummerieren, Ziele zur Nachhaltigkeitsstrategie = ESG
+(wie im Paper). Nach Entscheidung 0.2 Änderungen annehmen oder ablehnen und als v1.1 final speichern.
+
 ## Phase 1: Datendatei prüfen und vervollständigen
 
 Ziel: eine geprüfte, vollständige Masterdatei, aus der alle Zahlen des Papers kommen.
