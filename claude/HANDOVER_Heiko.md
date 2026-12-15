@@ -62,7 +62,8 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
 ## To-do
 
 ### Entscheidungen (mit Christina)
-- [ ] **Stichprobe 2024:** Die SSRN-Stichprobe entspricht der Indexzusammensetzung Anfang 2025,
+- [x] **Stichprobe 2024: ENTSCHIEDEN 15.12.2026, Stichtag Jahresbeginn** (siehe `PROJECT_PLAN.md` 0.1).
+      Ursprünglicher Stand: Die SSRN-Stichprobe entspricht der Indexzusammensetzung Anfang 2025,
       nicht Anfang 2024 (Details in `OPEN_ISSUES.md`). Empfehlung: auf Anfang 2024 umstellen
       (17 Firmen nacherheben, 11 herausnehmen, Index aus der Mitgliederliste).
 - [ ] **Codebook:** Integration (additiv/faktoriell/Zu-/Abschlag/"Keine"/"Multiplikativ",

@@ -32,7 +32,7 @@ entschieden sein. Wer: Christian, Christina, Heiko.
 
 | # | Entscheidung | Empfehlung |
 |---|---|---|
-| 0.1 | Stichtag der Stichprobe 2024 | Anfang 2024 wie in den anderen Jahren (17 Firmen nacherheben, 11 herausnehmen) |
+| 0.1 | Stichtag der Stichprobe 2024 | **ENTSCHIEDEN 15.12.2026: Jahresbeginn** (Indexzusammensetzung zum 1.1. laut Eikon, in allen Jahren). Begründung: Ein späterer Stichtag wählt nach der Wertentwicklung im Zieljahr aus (Skript `9_4`: Aufsteiger erreichten 6 von 6 marktbasierten Zielen, übrige Firmen 34 %). SSRN-Zusammensetzung nur als Robustheit (2.6). Firmen, die im Jahr ausscheiden, bleiben drin, wenn es einen Vergütungsbericht gibt |
 | 0.2 | Codebook-Regeln: Integration, strenge `is_quantitative`-Regel auch für 2024, kombinierte Domänen ("E,S,G") | eine Regel für alle Jahre; 2024 nachcodieren, wo nötig |
 | 0.3 | Neue Variablen, die beim Prüfen gleich mit erhoben werden (siehe 1.6) | ja, mindestens Zielwert und Vorjahres-Istwert |
 | 0.4 | Korrigierte Standardfehler und Eikon-Kontrollvariablen in allen künftigen Fassungen | ja (Befunde bleiben, siehe `OPEN_ISSUES.md`) |
@@ -95,7 +95,7 @@ Phase 0 (Entscheidungen) -> 1.1 Prüfskript -> 1.2-1.6 Hiwis (ein Durchgang je F
 
 | Wann | Was | Wer | Fertig, wenn |
 |---|---|---|---|
-| **diese Woche, bis So 20.12.2026** | **Rohdatendatei fertig** (Phase 1): fehlende Firmenjahre erheben (Blöcke "NEU 2_6" im Stand 2026-12-15), Fehler aus der Prüfliste korrigieren (1.2 bis 1.5), Entscheidungen 0.1 (Stichtag) und 0.2 (Codebook) treffen, Datenstand einfrieren (1.9) | Christian (fehlende Werte), Heiko (Korrekturen), Entscheidungen Christian/Christina/Heiko | `2_4` meldet keine Fehler mehr; eingefrorener Stand in der Hessenbox |
+| **diese Woche, bis So 20.12.2026** | **Rohdatendatei fertig** (Phase 1): fehlende Firmenjahre erheben (Blöcke "NEU 2_6" im Stand 2026-12-15), Fehler aus der Prüfliste korrigieren (1.2 bis 1.5), Entscheidung 0.2 (Codebook) treffen (0.1 Stichtag: entschieden, Jahresbeginn), Datenstand einfrieren (1.9) | Christian (fehlende Werte), Heiko (Korrekturen), Entscheidungen Christian/Christina/Heiko | `2_4` meldet keine Fehler mehr; eingefrorener Stand in der Hessenbox |
 | nächste Woche, 21.12. bis 27.12.2026 | **Analysen** (Phase 2): Kontrollvariablen neu laden (1.8), `analysis_plan.md`, dann 2.1 bis 2.6 auf dem eingefrorenen Stand | Christian | Tabellen aus Skripten; Befunde in `OPEN_ISSUES.md`/`next_steps.md` |
 | danach (ab KW 1/2027) | **Paper umschreiben und verbessern** (Phase 3) auf Grundlage der neuen Ergebnisse | Christian, Christina, Heiko | Fassung zur gemeinsamen Durchsicht |
 
