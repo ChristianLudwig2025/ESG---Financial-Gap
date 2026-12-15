@@ -24,7 +24,17 @@
   88 Zeilen Nicht-Mitglieder (Entscheidung 0.1), 33 ESG/Domäne/Zieltyp passt nicht,
   23 Basis-/Zieljahr als 0/1 (v. a. Aixtron 2025), 15 Text statt Zahl, 14 Pflichtfelder leer
   (DWS, Telekom 2025), 10 ISIN fehlt, 6 Indikator passt nicht, 3 negative Erreichung,
-  2 fehlende goal_id (Aixtron 2025: zwei SSRN-Zeilen im Jahr 2025, vermutlich versehentlich kopiert).
+  2 fehlende goal_id (Aixtron 2025: zwei Zeilen "Marktposition" 1,41 und "Operatives Ergebnis"
+  1,04 mit coded_by SSRN und source_sheet FY2024, aber anderen Werten als 2024. Sehen aus wie
+  2025-Ziele, die in kopierte 2024-Zeilen eingetragen wurden. Wer hat sie eingetragen? Dann
+  coded_by, source_sheet FY2025_MDAX und goal_id setzen. Bis dahin zählt 2_1 sie als FY2024).
+- FY2024 zwischen 30.10. und 13.12. (`9_3_diff_masters.py`, Datei
+  `Rohdaten_final/Diff_FY2024_2026-10-30_zu_2026-12-13.xlsx`): 4 Zeilen MBB SE entfernt
+  (Nicht-Mitglied), 34 Zellen in 24 Zeilen geändert: 16 goal_type vereinheitlicht
+  (z. B. Inklusion/Integrität -> "Ethik / Werte / Kultur", Reputation -> "Governance"),
+  Aixtron 2024 drei Erreichungswerte nachgetragen, KSB Integration ergänzt, Airbus Zielwert.
+  Damit 1.029 Ziele (SSRN 1.033), 699 mit Erreichung (SSRN 698). **goal_id wurde dabei neu
+  durchnummeriert**: goal_id bitte nie neu vergeben, neue Zeilen bekommen eine neue Nummer am Ende.
 - Frage an Heiko: Bei 9 Firmenjahren stand am 30.10. "keine Ziele offengelegt" (u. a. Linde,
   Software AG, Sto, Verbio 2023; CompuGroup, Sto, Encavis 2025). In deinem Stand ist `goal`
   dort leer, damit zählen sie als "noch zu erheben". Bewusst gelöscht?
