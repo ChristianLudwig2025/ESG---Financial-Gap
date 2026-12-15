@@ -71,8 +71,9 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
       kombinierte Domänen ("E,S,G"), Jahreszuordnung: Vorschlag `year` = Leistungsjahr des Ziels,
       nicht Jahr des Berichts (BayWa berichtet im Bericht 2024 die Bonusziele 2023; Details in
       `PROJECT_PLAN.md` 0.2). Außerdem: Kostenziele (Kostenbudget, Fixkosten, Personalkosten,
-      IT-Budget) als Input statt Outcome? Christian sieht sie eher als Input; betroffen rund 13
-      Zeilen, Liste in `PROJECT_PLAN.md` 0.2.
+      IT-Budget) als Input statt Outcome? **Vertagt (15.12.2026)**: vorerst Outcome wie bisher,
+      neue Kostenziele mit Vermerk "Kandidat Input (Entscheidung 0.2)" in `comments`; betroffen
+      rund 13 Zeilen, Liste in `PROJECT_PLAN.md` 0.2.
 - [ ] **Zielzeitschrift** festlegen.
 - [x] Datenablage: Hessenbox "ESG - Financial Gap".
 
