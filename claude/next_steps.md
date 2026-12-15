@@ -10,6 +10,27 @@
 - Heiko kann unter der Woche abends zwischendurch weiterarbeiten und sonst auf jeden Fall
   am nächsten Wochenende.
 
+## Antwort Christian (15.12.2026)
+
+- Heikos Stand vom 13.12. geprüft (`2_4`) und die eindeutig mechanischen Fehler mit
+  `2_5_fix_mechanical.py` behoben. Neuer Stand: `ESG_Ziele_Panel_2023-2025_Stand_2026-12-15.xlsx`,
+  Liste aller 7.700 geänderten Zellen in `Aenderungen_2026-12-13_zu_2026-12-15.xlsx`.
+  **Ab jetzt nur noch diesen Stand bearbeiten.**
+- Die Formatfrage ist erledigt: Alle Zahlen sind jetzt echte Zahlen mit einheitlicher Anzeige.
+  110 % steht überall als 1,1 (Anteil). Gespeichert war fast alles schon als 1.1; die "110%"
+  kamen nur aus der Zellformatierung.
+- Fehler 793 -> 229. Offen (Prüfliste `Pruefliste_2026-12-15_geprueft_2026-12-15.xlsx`):
+  35 Firmenjahre noch zu erheben (davon 17 für 2024, abhängig von Entscheidung 0.1),
+  88 Zeilen Nicht-Mitglieder (Entscheidung 0.1), 33 ESG/Domäne/Zieltyp passt nicht,
+  23 Basis-/Zieljahr als 0/1 (v. a. Aixtron 2025), 15 Text statt Zahl, 14 Pflichtfelder leer
+  (DWS, Telekom 2025), 10 ISIN fehlt, 6 Indikator passt nicht, 3 negative Erreichung,
+  2 fehlende goal_id (Aixtron 2025: zwei SSRN-Zeilen im Jahr 2025, vermutlich versehentlich kopiert).
+- Frage an Heiko: Bei 9 Firmenjahren stand am 30.10. "keine Ziele offengelegt" (u. a. Linde,
+  Software AG, Sto, Verbio 2023; CompuGroup, Sto, Encavis 2025). In deinem Stand ist `goal`
+  dort leer, damit zählen sie als "noch zu erheben". Bewusst gelöscht?
+- Sartorius 2025: Erreichung 1219 (vermutlich 1,219), bitte im Bericht prüfen.
+- Blatt "Firmenjahre" ist veraltet (wird nicht automatisch aktualisiert).
+
 ## Where we stand (30.10.2026)
 
 - Paper: LaTeX rebuild of SSRN 6469820 in Overleaf (`../overleaf_paper/`), tables still STATIC.
