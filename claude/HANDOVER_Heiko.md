@@ -68,7 +68,9 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
       (17 Firmen nacherheben, 11 herausnehmen, Index aus der Mitgliederliste).
 - [ ] **Codebook:** Integration (additiv/faktoriell/Zu-/Abschlag/"Keine"/"Multiplikativ",
       auch für finanzielle Ziele?), strenge `is_quantitative`-Regel auch für 2024?,
-      kombinierte Domänen ("E,S,G").
+      kombinierte Domänen ("E,S,G"), Jahreszuordnung: Vorschlag `year` = Leistungsjahr des Ziels,
+      nicht Jahr des Berichts (BayWa berichtet im Bericht 2024 die Bonusziele 2023; Details in
+      `PROJECT_PLAN.md` 0.2).
 - [ ] **Zielzeitschrift** festlegen.
 - [x] Datenablage: Hessenbox "ESG - Financial Gap".
 
