@@ -369,7 +369,10 @@ summary["beschreibung"] = summary["rule"].map(RULE_TXT)
 summary["gesamt"] = summary[[c for c in summary.columns if isinstance(c, (int, np.integer))]].sum(axis=1)
 rules_df = pd.DataFrame(RULES, columns=["rule", "severity", "beschreibung"])
 
-stand = re.search(r"Stand_(\d{4}-\d{2}-\d{2})", MASTER.name).group(1)
+# Label = everything after "Stand_" in the file name, so that a differently named working copy
+# (e.g. "Stand_2026-12-15.xlsx.xlsx") cannot overwrite the check list of the regular Stand file.
+assert re.search(r"Stand_\d{4}-\d{2}-\d{2}", MASTER.name), f"no Stand date in {MASTER.name}"
+stand = MASTER.stem.split("Stand_", 1)[1].replace(".", "_")
 OUT = C.MASTER_DIR / f"Pruefliste_{stand}_geprueft_{date.today().isoformat()}.xlsx"
 with pd.ExcelWriter(OUT) as xw:
     f.to_excel(xw, sheet_name="Funde", index=False, freeze_panes=(1, 5))

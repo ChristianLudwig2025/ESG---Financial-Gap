@@ -133,6 +133,12 @@ for i in sorted(ph.index, reverse=True):
 
 last_col = openpyxl.utils.get_column_letter(len(header))
 ws.auto_filter.ref = f"A1:{last_col}{ws.max_row}"
+# insert_rows moves cell contents but not the hyperlink addresses: without this, links stay at
+# their old row numbers and land on other firms' cells (happened on 15.12.2026, see 2_7).
+for row in ws.iter_rows():
+    for c in row:
+        if c.hyperlink:
+            c.hyperlink.ref = c.coordinate
 wb.save(MASTER)
 
 # ---- Verify ------------------------------------------------------------------------------
