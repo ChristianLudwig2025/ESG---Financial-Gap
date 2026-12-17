@@ -113,12 +113,40 @@ Y_ift = β Quant_ift + γ' Kategorie_ift + δ' Domäne_ift + λ LTI_ift + μ_ft 
 | E3 | Offenlegung: 1, wenn `achievement_pct` vorhanden ist | keine | explorativ, Gleichung A.6 auf allen ESG-Zielen |
 | E4 | H1 je Jahr, je E/S/G, je STI/LTI | keine | explorativ |
 | E5 | Verteilung der Erreichung, qualitativ gegenüber quantitativ | Häufung bei 100 % | beschreibend, Abbildung |
+| E6 | Y1, Zerlegung zwischen und innerhalb von Firmen (unten) | keine | explorativ, beschreibend |
 
 - **Voraussetzung für E2:** `has_corridor` muss bereinigt sein. Am 17.12. waren 349 von 945
   quantitativen ESG-Zielen leer, die Werte gemischt (0, 0.0, 1.0, "Review"), und 59
   qualitative Ziele hatten Korridor = 1.
 - **Explorative Ergebnisse:** Sie werden nicht korrigiert, nur beschreibend ausgewertet und
   im Paper als explorativ bezeichnet. Alle werden berichtet, auch Nullbefunde.
+
+**E6 im Detail (ergänzt 17.12.2026).** E6 fragt, ob ein nicht signifikantes H1 an zu wenigen
+Beobachtungen liegt oder daran, dass Firmen mit qualitativen Zielen allgemein milder
+bewerten. Gerechnet werden drei Schätzer für β mit Y1. Alle kommen aus demselben Lauf auf dem
+eingefrorenen Stand und haben dieselben Kontrollen wie A.6 (Kategorie, Domäne, LTI). Nur
+Fixed Effects und Stichprobe unterscheiden sich:
+
+| Schätzer | Fixed Effects | Stichprobe |
+|---|---|---|
+| β_a | Index × Jahr | alle ESG-Ziele aus A.4 |
+| β_b | Index × Jahr | nur Firmenjahre mit qualitativen und quantitativen ESG-Zielen mit Erreichungswert |
+| β_H1 | Firma × Jahr (= H1) | identifiziert aus denselben Firmenjahren wie β_b |
+
+Berichtet werden alle drei mit 95-%-Konfidenzintervall. "Ähnlich" heißt: Der Unterschied ist
+kleiner als die Hälfte von |β_a|.
+
+Lesart:
+- **β_b ähnlich β_a:** Die Firmenjahre mit beiden Zielarten sind nicht untypisch.
+- **β_H1 ähnlich β_b:** Der Vergleich innerhalb desselben Firmenjahres nimmt den Unterschied
+  nicht weg. Die Auswahl der Firmen erklärt ihn dann nicht. Ist H1 trotzdem nicht
+  signifikant, liegt das an der Genauigkeit der Schätzung.
+- **β_b ähnlich β_a, aber β_H1 nahe 0 (kleiner als die Hälfte von |β_b|):** Innerhalb
+  derselben Firma gibt es keinen Unterschied. Der Unterschied zwischen Firmen spricht dann
+  für allgemein mildere Bewertung in Firmen mit qualitativen Zielen, nicht für einen Effekt
+  der Zielart.
+- **β_b nicht ähnlich β_a:** Die Firmenjahre mit beiden Zielarten sind untypisch. H1 sagt
+  dann wenig über die übrigen Firmen.
 
 ### A.8 Trennschärfe
 
@@ -180,3 +208,6 @@ Für die Argumentation im Paper heißt das: Der Abstand entsteht schon bei der Z
 ### A.13 Abweichungen
 
 Noch keine.
+
+Ergänzungen vor dem Einfrieren (keine Abweichungen, aber in Kenntnis der Zahlen in A.3):
+- 17.12.2026: E6 (Zerlegung zwischen und innerhalb von Firmen) aufgenommen.
