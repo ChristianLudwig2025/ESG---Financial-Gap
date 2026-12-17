@@ -1,5 +1,36 @@
 # Next steps
 
+## Vor dem Einfrieren: Claude prüft den Stand noch einmal (Christian, 17.12.2026)
+
+Christian und Heiko tragen bis etwa Ende der Woche die restlichen Werte ein. Danach, und bevor
+eingefroren wird (1.9), prüft Claude den neuesten Stand noch einmal. Anstoß: Christian sagt
+Bescheid, sobald die Datei fertig und geschlossen ist.
+
+Was Claude dann tut:
+
+1. `2_4` auf den neuesten Stand laufen lassen und die Prüfliste nach Regel und Person
+   zusammenfassen.
+2. Eine Liste dessen, was noch fehlt:
+   - offene Blöcke "NEU 2_6" je Firmenjahr und `coded_by`;
+   - Platzhalter und leere `goal`;
+   - nicht leere `review`;
+   - die 9 früheren "keine Ziele"-Zeilen mit geleertem `goal`;
+   - BayWa 2024;
+   - Sartorius `achievement_pct` = 1219 und andere Werte über 2.5;
+   - offene Kommentare "Kandidat Input (Entscheidung 0.2)".
+3. Folgende Punkte prüfen, die der Analyseplan voraussetzt (`analysis_plan.md`, Abschnitt A):
+   - Füllgrad und Werte von `has_corridor`: Am 17.12. waren 349 von 945 quantitativen
+     ESG-Zielen leer, die Werte gemischt, und 59 qualitative Ziele hatten Korridor = 1.
+   - einheitliche Werte in `is_quantitative`;
+   - Jahresregel für abweichende Geschäftsjahre (METRO, SGL gegenüber BayWa).
+4. Die Stichprobe für die Prüfung V1 vorbereiten: 30 qualitative ESG-Ziele mit genau 1.0,
+   fester Seed. Bei ihnen wird gegen den Bericht geprüft, ob 100 % dort steht oder ob es aus
+   "erfüllt" übersetzt wurde.
+
+Noch offen von Christian: die Vorschläge für seine 11 Firmenjahre in
+`Verguetungsberichte_Nacherhebung/_Vorschlaege_Claude/` prüfen und eintragen (oder per
+`2_8`/`2_7` eintragen lassen).
+
 ## Nachricht von Heiko an Christian (13.12.2026)
 
 - Heiko hat die ESG-Datendatei (Masterdatei) bereinigt und einige Lücken gefüllt. Der

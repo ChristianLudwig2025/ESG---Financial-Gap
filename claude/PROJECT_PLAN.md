@@ -1,6 +1,6 @@
 # Projektplan: ESG-Financial Gap (Panel 2023-2025)
 
-Stand: 15.12.2026 (Zeitplan ergänzt). Paper: "How Challenging Are ESG Targets in Executive Compensation?
+Stand: 17.12.2026 (Zielzeitschrift SBUR, Analyseplan Abschnitt A). Paper: "How Challenging Are ESG Targets in Executive Compensation?
 The ESG-Financial Performance Gap" (Bannier, Ludwig, Mussmann; SSRN 6469820).
 
 ## Ziel
@@ -36,7 +36,7 @@ entschieden sein. Wer: Christian, Christina, Heiko.
 | 0.2 | Codebook-Regeln: Integration, strenge `is_quantitative`-Regel auch für 2024, kombinierte Domänen ("E,S,G"), **Jahreszuordnung (`year`)** | eine Regel für alle Jahre; 2024 nachcodieren, wo nötig. **`year` = Leistungsjahr des Ziels** (das Jahr, dessen Leistung gemessen wird), nicht das Jahr des Berichts, in dem es steht. Grund: Manche Firmen berichten nach Zufluss und zeigen im Vergütungsbericht t die Bonusziele für t-1 (Beispiel BayWa, Bericht 2024, S. 9: Jahresbonus 2023; die Bonusziele 2024 stehen erst im Bericht 2025). Ziele und Erreichung eines Leistungsjahres können so aus zwei Berichten stammen; `source` nennt dann beide. Beim Erheben auf solche Hinweise im Bericht achten (das Prüfskript erkennt sie nicht). **Kostenziele: Input statt Outcome? VERTAGT (15.12.2026):** für den Datenstand bleibt die bisherige Regel, Kostenziele werden als Outcome codiert; neue Kostenziele bekommen in `comments` den Vermerk "Kandidat Input (Entscheidung 0.2)", damit sie später schnell umcodiert werden können. Frühestens nach dem Einfrieren wieder aufnehmen, z. B. als Robustheitsprüfung (Christian: eher Input). Bisher gilt "finanzielle Ziele = Outcome" ohne Ausnahme. Vorschlag: Ziele, die eine Kosten- oder Ausgabengröße in absoluter Höhe begrenzen oder die Einhaltung eines Budgets verlangen, sind Input (Codebook-Definition: "resources at disposal"). Kennzahlen, die Kosten mit Erträgen oder Ergebnissen verrechnen, bleiben Outcome (Cost-Income-Ratio, Aufwand-Ertrag-Relation, EBIT minus Kapitalkosten, EBITDA minus CAPEX). Betroffen nach Stichwortsuche am 15.12.2026 (Stand 2026-12-15): 12 Zeilen, nämlich W&W Kosteneffizienz Verwaltungsaufwand (2023-2025, Definition prüfen: Betrag oder Quote?), W&W Kostensenkung (2023, 2024), W&W Einhaltung IT-Budget (2023-2025, 2023 als Output, 2024/2025 als Outcome codiert, also schon jetzt uneinheitlich), MorphoSys Budget Betriebsausgaben 2023, Hella Fixkosten 2025, United Internet Fixkosten 2025, Flatexdegiro Personalkosten 2025; dazu neu BayWa Kosten der Zentralbereiche 2023. Folge: Input hat bisher 35 Ziele, alle ESG; mit der Regel kämen rund 13 finanzielle dazu. Das ändert die Zusammensetzung der Input-Kategorie in der Analyse nach Zielkategorie (Tabelle `tab_goal_category`) |
 | 0.3 | Neue Variablen, die beim Prüfen gleich mit erhoben werden (siehe 1.6) | ja, mindestens Zielwert und Vorjahres-Istwert |
 | 0.4 | Korrigierte Standardfehler und Eikon-Kontrollvariablen in allen künftigen Fassungen | ja (Befunde bleiben, siehe `OPEN_ISSUES.md`) |
-| 0.5 | Zielzeitschrift (beeinflusst Umfang und Schwerpunkt) | Liste mit aktuellem VHB-Ranking abgleichen |
+| 0.5 | Zielzeitschrift (beeinflusst Umfang und Schwerpunkt) | **Vorschlag 17.12.2026: Schmalenbach Journal of Business Research (SBUR)**, Strategie im Abschnitt "Zielzeitschrift" unten. Entscheidung Christian, Christina, Heiko |
 | 0.6 | Prüfprotokoll für die Hiwis: wer prüft was, Quelle immer Vergütungsbericht mit Seitenzahl | Vorlage von Christian/Heiko |
 
 **Codebook-Entwurf v1.1 (15.12.2026):** `ESG-Financial Gap/Codebook_EN_v1.1.docx`, neben v1.0, mit
@@ -73,7 +73,7 @@ Stichproben und Erfolgskriterien in `claude/analysis_plan.md` festgehalten.
 |---|---|---|
 | 2.1 | Hauptergebnis neu: Basisregression je Jahr und gepoolt, ESG x Jahr | Stabilität des Befunds |
 | 2.2 | Firmen-FE und Firma x Jahr-FE | Abstand innerhalb derselben Firma |
-| 2.3 | Design-Befunde je Jahr (Tabellen 3 bis 7: quantitativ/qualitativ, Kategorie, Unterbereich, STI/LTI, Integration) | Robustheit; vorläufig: qualitative ESG-Ziele 2023 und 2025 häufiger "erreicht" |
+| 2.3 | Design-Befunde je Jahr (Tabellen 3 bis 7: quantitativ/qualitativ, Kategorie, Unterbereich, STI/LTI, Integration) | Robustheit; vorläufig: qualitative ESG-Ziele 2023 und 2025 häufiger "erreicht". **Erweiterung "Ermessen bei der Bewertung"** (qualitativ gegenüber quantitativ innerhalb desselben Firmenjahres, Häufung bei 100 %, Streuung): Plan in `analysis_plan.md`, Abschnitt A, geschrieben 17.12.2026 |
 | 2.4 | **Neue Beiträge** (Hebel für ein B-Journal): (a) Schwierigkeit ex ante: Zielwert gegen Vorjahres-Istwert; (b) Ratcheting: werden ESG-Ziele nach Übererfüllung weniger angehoben?; (c) Bonuswirkung in Euro; (d) Übererfüllung vs. echte ESG-Leistung (ESG-Scores, CO2 aus `2_3`); (e) Auswahl der offengelegten Erreichung (Bounds) | Antwort auf "leicht erreichbar oder einfach gut?" |
 | 2.5 | Marktbasierte Ziele vs. Marktumfeld je Jahr und Index | Test der Erklärung "schwaches Börsenjahr 2024" |
 | 2.6 | Robustheit: nur DAX+SDAX (balanciert), Winsorisierung der Intensität, Logit vs. LPM, ohne Finanzfirmen (Verschuldung nicht vergleichbar), SSRN-Stichprobe vs. Stichtag Anfang 2024 | Ausreißer, Stichprobe, Definitionen |
@@ -91,6 +91,70 @@ Stichproben und Erfolgskriterien in `claude/analysis_plan.md` festgehalten.
 | 3.6 | Fassung an die Zeitschrift anpassen, anonyme Fassung (`\blindreviewtrue`), Anschreiben |
 | 3.7 | Prüfung vor Einreichung (Skill `pre-submission-audit`), Freigabe durch alle drei |
 
+## Zielzeitschrift: Schmalenbach Journal of Business Research (Vorschlag 17.12.2026)
+
+**Warum SBUR:**
+- VHB-Rating 2024: B.
+- Offizielles Journal von Schmalenbach-Gesellschaft und VHB.
+- Open Access ohne Gebühren laut Springer.
+- Double-blind, Einreichung über Editorial Manager.
+- Themen ausdrücklich auch Accounting, Finance und Personal.
+- Ein deutsches Sample mit Bewertung durch den Aufsichtsrat passt dort besser als in vielen
+  internationalen Journals.
+
+**So bekommen wir es hinein:**
+
+1. **Positionierung.** Der Hauptbefund bleibt der Abstand zwischen ESG- und Finanzzielen. Er
+   bekommt einen Rahmen mit zwei Stufen:
+   - Zielsetzung (ex ante): Wie schwer ist das Ziel gesetzt?
+   - Bewertung (ex post): Wie streng beurteilt der Aufsichtsrat?
+
+   Qualitative Ziele gehören zur zweiten Stufe. Sie sind ein Baustein und nicht die Kernthese,
+   denn der Test innerhalb desselben Firmenjahres erkennt erst Effekte ab etwa 17 Pp.
+   (`analysis_plan.md` A.8). Vorläufig hält der ESG-Abstand auch unter nur quantitativen
+   Zielen (22.5 Pp. mit Firma×Jahr-FE, `9_2`). Der Abstand entsteht also schon bei der
+   Zielsetzung.
+2. **Theorie neu (Abschnitt 2).**
+   - Goal-Setting-Theorie für die Zielsetzung.
+   - Subjektive Leistungsbewertung mit Milde und Zusammendrücken für die Bewertung (Moers
+     2005, Bol 2011, beide noch in `library.bib` aufnehmen).
+   - Managerial Power für das Motiv (Bebchuk, Fried und Walker, schon zitiert).
+
+   Die Hypothesen werden aus dem Rahmen abgeleitet und vor den Ergebnissen formuliert.
+3. **Panel als Kern.**
+   - Drei Jahre: 2024 war kein Ausreißerjahr.
+   - Vergleiche innerhalb derselben Firma und desselben Firmenjahres.
+   - Korrigierte Standardfehler und Eikon-Kontrollen (`OPEN_ISSUES.md`).
+4. **Neuheit sauber abgrenzen.** Nahe Arbeiten:
+   - "ESG Overperformance?" (ECGI, schon zitiert).
+   - "All Hat and No Cattle? ESG Incentives in Executive Compensation" (europäisches Panel,
+     ESG-Kennzahlen meist im Ermessen, noch aufnehmen).
+   - WTW (Praxisstudie: soziale und Governance-Kennzahlen meist qualitativ, höhere Auszahlung).
+
+   Unser Beitrag liegt auf der Ebene der einzelnen Ziele: Vergleich innerhalb desselben
+   Firmenjahres, Input/Output/Outcome, handcodiertes deutsches Panel 2023-2025.
+5. **Glaubwürdigkeit der Daten.** Gutachter fragen danach. Deshalb gehören dazu:
+   - Codebook im Online-Anhang.
+   - Prüfprotokoll und Doppelcodierung mit Kappa (1.7, bisher nicht im Wochenplan, wird damit
+     wichtiger).
+   - Analyseplan mit Datum.
+6. **Nutzen für die Praxis.** SBUR will Forschung für Wissenschaft und Praxis. Daraus ergeben
+   sich Empfehlungen für Aufsichtsräte: Zielkorridore, quantifizierte ESG-Ziele und eine
+   offengelegte Begründung der Bewertung. Bezug zu Aktiengesetz und DCGK herstellen
+   (Vorschriften vor dem Zitieren prüfen).
+7. **Formales vor der Einreichung prüfen.** Die Springer-Seite mit den Einreichungsregeln war
+   für Claude nicht abrufbar. Im Browser nachsehen:
+   - Längenvorgaben.
+   - Abstract und JEL-Codes.
+   - Pflichtangaben (Daten, Finanzierung, Interessen).
+   - Umgang mit der SSRN-Vorfassung.
+
+   Die anonyme Fassung über `\blindreviewtrue` (3.6) und die Prüfung vor der Einreichung mit
+   dem Skill `pre-submission-audit` (3.7) sind ohnehin geplant.
+8. **Reihenfolge.** Daten einfrieren (1.9), Analysen nach `analysis_plan.md` (2.1 bis 2.6),
+   dann die Theorie neu und das Paper (Phase 3), danach eine unabhängige Durchsicht (2.7, 3.7)
+   und die Einreichung. Den Einreichungstermin legen Christian, Christina und Heiko fest.
+
 ## Abhängigkeiten
 
 ```
@@ -103,7 +167,7 @@ Phase 0 (Entscheidungen) -> 1.1 Prüfskript -> 1.2-1.6 Hiwis (ein Durchgang je F
 
 | Wann | Was | Wer | Fertig, wenn |
 |---|---|---|---|
-| **diese Woche, bis So 20.12.2026** | **Rohdatendatei fertig** (Phase 1): fehlende Firmenjahre erheben (Blöcke "NEU 2_6" im Stand 2026-12-15), Fehler aus der Prüfliste korrigieren (1.2 bis 1.5), Entscheidung 0.2 (Codebook) treffen (0.1 Stichtag: entschieden, Jahresbeginn), Datenstand einfrieren (1.9) | Christian und Heiko je 11 der 22 offenen Firmenjahre (Aufteilung in `next_steps.md`, Spalte `coded_by`), Heiko außerdem Korrekturen, Entscheidungen Christian/Christina/Heiko | `2_4` meldet keine Fehler mehr; eingefrorener Stand in der Hessenbox |
+| **diese Woche, bis So 20.12.2026** | **Rohdatendatei fertig** (Phase 1): fehlende Firmenjahre erheben (Blöcke "NEU 2_6" im Stand 2026-12-15), Fehler aus der Prüfliste korrigieren (1.2 bis 1.5), Entscheidung 0.2 (Codebook) treffen (0.1 Stichtag: entschieden, Jahresbeginn). **Vor dem Einfrieren prüft Claude den Stand noch einmal** (`2_4` und Liste der verbleibenden Lücken, siehe `next_steps.md`, 17.12.2026), dann Datenstand einfrieren (1.9) | Christian und Heiko je 11 der 22 offenen Firmenjahre (Aufteilung in `next_steps.md`, Spalte `coded_by`), Heiko außerdem Korrekturen, Entscheidungen Christian/Christina/Heiko | `2_4` meldet keine Fehler mehr; eingefrorener Stand in der Hessenbox |
 | nächste Woche, 21.12. bis 27.12.2026 | **Analysen** (Phase 2): Kontrollvariablen neu laden (1.8), `analysis_plan.md`, dann 2.1 bis 2.6 auf dem eingefrorenen Stand | Christian | Tabellen aus Skripten; Befunde in `OPEN_ISSUES.md`/`next_steps.md` |
 | danach (ab KW 1/2027) | **Paper umschreiben und verbessern** (Phase 3) auf Grundlage der neuen Ergebnisse | Christian, Christina, Heiko | Fassung zur gemeinsamen Durchsicht |
 
