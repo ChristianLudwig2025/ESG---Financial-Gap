@@ -27,9 +27,25 @@ Was Claude dann tut:
    fester Seed. Bei ihnen wird gegen den Bericht geprüft, ob 100 % dort steht oder ob es aus
    "erfüllt" übersetzt wurde.
 
-Noch offen von Christian: die Vorschläge für seine 11 Firmenjahre in
-`Verguetungsberichte_Nacherhebung/_Vorschlaege_Claude/` prüfen und eintragen (oder per
-`2_8`/`2_7` eintragen lassen).
+**Christians 11 Firmenjahre sind fertig (18.12.2026)**, eingetragen mit `2_8`, `2_7` und dem
+neuen `2_9_insert_rows.py` (fügt Zeilen mit Inhalt unter einer bestehenden Zeile ein; Protokoll
+`Rohdaten_final/Einfuegungen.csv`). In allen Blöcken mit `coded_by` = Christian ist `review` leer.
+Stand danach: 3.182 Zeilen, höchste `goal_id` 3219.
+- "keine Ziele offengelegt" (eine Zeile, Grund in `comments`, Quelle mit Seite): METRO 2025,
+  Suse 2023, Vantage 2023 (delisted, kein Vergütungsbericht), Varta 2023 und 2024 (Bericht
+  angekündigt, nie erschienen), Encavis 2024 (delisted), Sto 2024 (KGaA, nur Auslagenersatz).
+- Telefónica 2024: kein Vergütungsbericht (Delisting 18.04.2024), aber Ziele und Gewichte im
+  Geschäftsbericht 2024, S. 59 (ESRS GOV-3). Auf Christians Wunsch mit 7 Zeilen eingetragen,
+  Zielerreichung n.a. Gewichte relativ zu ganz Bonus I, daher STI-Summe 0,70 (30 % Konzernkomponente
+  ohne Inhalt); `2_4` wird das melden. Die drei finanziellen STI-Kriterien sind nicht benannt und
+  stehen als eine Sammelzeile (0,56).
+
+Beim Prüfen vor dem Einfrieren zusätzlich ansehen:
+- Telefónica 2023 (Bennet, "Kein Vergütungsbericht"): Laut Geschäftsbericht 2023, S. 9 gab es auch
+  2023 Bonusziele (Kunden, CO2, Frauenanteil). Gleich behandeln wie 2024?
+- Nur mit Christians Okay ändern: METRO 2024 Erreichung in Prozent statt Anteil, `source` und
+  `weight_pct` leer; Sto Firmenname uneinheitlich und `goal` in Bennets Zeilen 2023/2025 leer;
+  Encavis 2024 Firmenname "GmbH" statt "AG", Kommentar 2025 nennt falsches Delisting-Datum.
 
 ## Nachricht von Heiko an Christian (13.12.2026)
 
@@ -98,7 +114,7 @@ Deine Zeilen findest du mit Filter `coded_by` = "Heiko" (in `review` steht noch 
 
 Die Zeilenzahl je Block ist geschätzt (Ziele derselben Firma im Nachbarjahr). Beim Eintragen:
 - überzählige Zeilen löschen, fehlende darunter einfügen; neue Zeilen bekommen die nächste
-  freie `goal_id` (derzeit höchste: 3213). Vorsicht beim Herunterziehen in Excel: Excel zählt
+  freie `goal_id` (derzeit höchste: 3219, Stand 18.12.2026). Vorsicht beim Herunterziehen in Excel: Excel zählt
   dabei goal_id, ISIN und Jahr hoch (ist heute bei BayWa/ADTRAN passiert, korrigiert).
 - Erreichung als Anteil eintragen (150 % = 1,5).
 - `source`: URL des Vergütungsberichts mit Seitenzahl (kein Pfad auf dem eigenen Rechner).
