@@ -1,5 +1,30 @@
 # Next steps
 
+## Nachricht von Heiko an Christian: seine 11 Firmenjahre sind fertig (19.12.2026)
+
+Heiko hat alle Daten für seine 11 Firmenjahre eingetragen (`coded_by` = "Heiko") und lädt die
+neue Datei in die Hessenbox hoch. Bei neu eingefügten Zeilen hat er die `goal_id` frei gelassen,
+und Zeilen mit `goal_id` hat er nicht gelöscht, damit die Nummerierung nicht wieder
+durcheinandergerät. Zu löschende Zeilen sind rot markiert.
+
+| Firmenjahr | Heikos Anmerkung | Noch zu tun (Christian) |
+|---|---|---|
+| Vitesco Technologies 2023 | Ziele erfasst | `goal_id` für die neuen Zeilen vergeben |
+| Vitesco Technologies 2024 | eine Zeile (mit `goal_id`) muss gelöscht werden, rot markiert | Zeile löschen (`2_7`) |
+| CompuGroup Medical 2024 | 3 Zeilen (mit `goal_id`) müssen gelöscht werden, rot markiert | Zeilen löschen (`2_7`) |
+| Covestro 2024 | eingetragen, keine besondere Anmerkung | |
+| IONOS 2024 | eingetragen, keine besondere Anmerkung | |
+| MorphoSys 2024 | keine Daten gefunden, MorphoSys wurde übernommen | |
+| Grand City Properties 2024 | eine Zeile braucht noch eine `goal_id` | `goal_id` vergeben |
+| SYNLAB 2024 | nach der Übernahme keine Daten veröffentlicht | |
+| Nexus 2025 | Vergütungsbericht noch nicht veröffentlicht | |
+| Verbio 2024 | keine detaillierten Ziele veröffentlicht | |
+| Verbio 2025 | detaillierte Ziele eingetragen | `goal_id` für die neuen Zeilen vergeben |
+
+Hinweis: `2_4` meldet die Zeilen ohne `goal_id` als Fehler S01, bis die Nummern vergeben sind
+(nächste freie Nummer nach 3219, Stand 18.12.2026). Die rot markierten Zeilen erkennt kein
+Skript, sie müssen per `goal_id` mit `2_7` gelöscht werden.
+
 ## Vor dem Einfrieren: Claude prüft den Stand noch einmal (Christian, 17.12.2026)
 
 Christian und Heiko tragen bis etwa Ende der Woche die restlichen Werte ein. Danach, und bevor
