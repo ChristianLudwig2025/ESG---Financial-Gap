@@ -1,5 +1,69 @@
 # Next steps
 
+## Heikos Blöcke zusammengeführt (Christian, 21.12.2026)
+
+Heikos Datei `ESG_Ziele_Panel_2023-2025_Stand_2026-12-19.xlsx` (Hessenbox) liegt lokal in
+`Rohdaten_final/_eingang/`, also außerhalb des Musters `Stand_*.xlsx`, damit die Skripte sie nicht
+für die Masterdatei halten. Sie beruht auf dem Stand vom 15.12., 14:35 Uhr. Christians Änderungen
+vom 17. und 18.12. fehlen darin, aber keine Zelle wurde von beiden geändert. Mit Christians
+Freigabe per Skript übernommen in `ESG_Ziele_Panel_2023-2025_Stand_2026-12-15.xlsx.xlsx`:
+
+- `2_8`: 519 Zellen in 37 Zeilen (`Rohdaten_final/Korrekturen_2026-12-21_Heiko_Bloecke.csv`).
+  Darin auch Heikos 7 Korrekturen außerhalb seiner Blöcke: Schaeffler 2023 Unfallquote
+  `goal_type` Sicherheit, Sartorius 2025 Zielwerte in million Euro, IONOS 2025 LTI `integration`
+  Faktoriell.
+- `2_9`: 7 neue Zeilen mit `goal_id` 3220 bis 3226 (Vitesco 2023: 3, Grand City 2024: 1,
+  Verbio 2025: 3).
+- `2_7`: 20 Zeilen gelöscht.
+  - Heikos 4 rote Platzhalter (Vitesco 2024: 1, CompuGroup 2024: 3).
+  - MorphoSys 2024, SYNLAB 2024, Nexus 2025: je eine Zeile "keine Ziele offengelegt" behalten
+    (1837, 1919, 2954), die 14 übrigen gelöscht.
+  - Nach der Regel im Paper (Abschnitt 3: strategische und individuelle Ziele ohne ESG- oder
+    Finanzdefinition werden nicht erfasst) nicht übernommen: Vitesco 2024 "Geschäftsintegration
+    nach Übernahme durch Schaeffler" (3170), CompuGroup 2024 "Individuelle Ziele" (3158) und die
+    zwei Verbio-2025-Zeilen "Individuelle Ziele" (STI 40 %, LTI 20 %). Ihr Inhalt steht weiter
+    in Heikos Datei in `_eingang/`.
+- Angeglichen: "keine Ziele offengelegt" klein geschrieben, Seitenzahl aus `review` an die URL in
+  `source` angehängt, `review` in Heikos Blöcken leer, CompuGroup 2024 heißt wie 2023 und 2025
+  "CompuGroup Medical SE & Co. KGaA".
+- Stand danach: 3.169 Zeilen, höchste `goal_id` 3226. Eine unabhängige Kontrolle hat bestätigt:
+  Außerhalb von Heikos Blöcken haben sich nur die 7 freigegebenen Zellen geändert. `2_4`
+  (`Pruefliste_2026-12-15_xlsx_geprueft_2026-12-21.xlsx`) findet in Heikos Blöcken keinen Fehler,
+  nur Prüf- und Entscheidungshinweise.
+
+### Fragen an Heiko (die Antworten trägt Claude danach mit `2_8` ein)
+
+- **Covestro 2024:** EBITDA-Ziel 2,5 mit Einheit "million Euro", gemeint vermutlich Mrd. €?
+  ROCE-Ziel 1 mit Einheit "million Euro"? STI CO2-Emissionen `achievement_pct` = 3, also 300 %
+  (`2_4` W05)?
+- **Vitesco 2024:**
+  - Die Gewichte stehen in `ESG_weight` statt in `weight_pct`, auch bei der EBIT-Marge
+    (Finanziell): 0,1667 je STI-Ziel, im LTI 0,7 und 0,3. Welche Werte gehören in `weight_pct`?
+  - Nachhaltigkeitsscore (3172): `achievement_pct` 1,3, der Kommentar sagt "vollständig
+    erreicht". Ist 1,0 richtig oder ist 1,3 der Auszahlungsfaktor der Tranche?
+  - Die Ziele stammen aus dem Schaeffler-Vergütungsbericht 2024 (laut deinem Kommentar nach der
+    Übernahme durch Schaeffler). Christian hat übernommene Firmen ohne eigenen Bericht als
+    "keine Ziele offengelegt" eingetragen (z. B. Encavis 2024). Sollen wir Vitesco 2024 auch so
+    behandeln?
+  - Bei TSR und Nachhaltigkeitsscore (3171, 3172) fehlt die Seitenzahl.
+  - "EBIT im Elektrifizierungsgeschäft" ist als ESG (E, Nachhaltige Produkte / Produktion)
+    codiert. Bewusst so?
+- **CompuGroup 2024:** Bei Umsatz und Bereinigtem EBITDA sind `achievement_pct` und
+  `achievement_indicator` leer. Gibt es Werte, oder gehört n.a. hinein? Die STI-Gewichte ergeben
+  jetzt nur 30 %. Ist der Rest der Anteil der individuellen Ziele? Dann vermerken wir das in
+  `comments`, wie bei Telefónica.
+- **Verbio 2024:** Als Grund steht in `comments` nur "Keine Ziele offengelegt". Laut alter Notiz
+  in `review` beruhte die Vergütung 2023 auf einer Gewinnformel statt auf Zielen. Gilt das auch
+  für 2024? Dann bitte das als Grund und die Seite in `source`.
+- **Verbio, Jahreszuordnung:** Den Bericht "VB25" hast du 2024 zugeordnet und
+  "Verguetungsbericht_2026" dem Jahr 2025. Welche Monate umfasst Verbios Geschäftsjahr? Das hängt
+  an der offenen Jahresregel für abweichende Geschäftsjahre (siehe unten, Punkt 3).
+- **MorphoSys 2024 und Nexus 2025:** In `source` steht nichts. Bitte eine URL mit Seite angeben,
+  die den Grund belegt (z. B. die Übernahme).
+- **Nexus 2025:** Der Vergütungsbericht ist noch nicht veröffentlicht. Warten wir wie bei
+  BayWa 2024, oder frieren wir "keine Ziele offengelegt" ein? Das entscheiden Christian und Heiko
+  gemeinsam.
+
 ## Nachricht von Heiko an Christian: seine 11 Firmenjahre sind fertig (19.12.2026)
 
 Heiko hat alle Daten für seine 11 Firmenjahre eingetragen (`coded_by` = "Heiko") und lädt die
@@ -139,7 +203,7 @@ Deine Zeilen findest du mit Filter `coded_by` = "Heiko" (in `review` steht noch 
 
 Die Zeilenzahl je Block ist geschätzt (Ziele derselben Firma im Nachbarjahr). Beim Eintragen:
 - überzählige Zeilen löschen, fehlende darunter einfügen; neue Zeilen bekommen die nächste
-  freie `goal_id` (derzeit höchste: 3219, Stand 18.12.2026). Vorsicht beim Herunterziehen in Excel: Excel zählt
+  freie `goal_id` (derzeit höchste: 3226, Stand 21.12.2026). Vorsicht beim Herunterziehen in Excel: Excel zählt
   dabei goal_id, ISIN und Jahr hoch (ist heute bei BayWa/ADTRAN passiert, korrigiert).
 - Erreichung als Anteil eintragen (150 % = 1,5).
 - `source`: URL des Vergütungsberichts mit Seitenzahl (kein Pfad auf dem eigenen Rechner).
