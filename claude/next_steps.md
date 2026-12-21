@@ -1,5 +1,50 @@
 # Next steps
 
+## Entscheidungen, Korrekturen und KI-Pilot (Christian, 21.12.2026, abends)
+
+Entscheidungen (Wortlaut in `PROJECT_PLAN.md`, Zeilen 0.1 und 0.2):
+
+- Nicht-Mitglieder (I01) bleiben in der Masterdatei und werden in der Analyse ausgeschlossen.
+- `is_quantitative` bleibt bisherige Praxis, Codebook 5.3 wird angepasst.
+- `year` = Kalenderjahr, in dem das Geschäftsjahr endet (GJ 2023/24 = 2024).
+- Umweltquoten-Regel angenommen, betroffene Zeilen werden vorher am Bericht geprüft.
+- LTI: gewährte Tranche immer, ausgelaufene zusätzlich, wenn ihre Erreichung berichtet wird.
+- Zu- und Abschläge: `achievement_pct` = 1 + Zuschlag/Maximum.
+- Offen für das Codebook v1.1: Jahresregel, 5.2, 5.3, LTI-Tranchen und Zu-/Abschläge nachziehen.
+
+Mit `2_8` geschrieben (Prüfung bestanden, Backups in `_alt/`):
+
+- `Korrekturen_2026-12-21_mechanisch_Namen_METRO.csv`, 564 Zellen. 0/1 und Text in den
+  Jahresspalten geleert (W07, W03), METRO 2024 Erreichung als Anteil, Encavis 2025
+  Delisting-Datum, eine Schreibweise je ISIN (Tabelle `Namen_je_ISIN_2026-12-21.csv`).
+- `Korrekturen_2026-12-21_METRO_2024_Quelle_Gewichte.csv`, 12 Zellen. Quelle ist der
+  Vergütungsbericht 2023/24 in der Einladung zur HV 2025 (PDF-Seiten 23, 25, 30). Gewichte 0,4 /
+  0,4 / 0,2 (STI) und 0,6 / 0,4 (LTI-Tranche 2020/21). Die zwei strategischen Ziele wirken als
+  Faktor 0,8 bis 1,2 und bleiben ohne Gewicht.
+- `2_4` danach: 175 Fehler statt 207. Rest: 88 I01, Inhaltliches (DHL 2023 Gewicht, CTS Eventim
+  2023, CECONOMY 2023 Basisjahr, Aixtron 2025 ohne goal_id, K03/K04, P01) für den Nachtlauf.
+- Noch offen bei METRO 2024: `integration` der strategischen Ziele steht auf Additiv statt
+  Faktoriell. Nach der LTI-Regel fehlen außerdem die ESG-Ziele CO2 und Lebensmittelabfälle der
+  Tranche 2023/24 (je 10 %, Bericht S. 28).
+
+KI-Erstprüfung, Pilot mit 5 Firmenjahren (Ergebnis in
+`Review_Claude/pilot_2026-12-21/Pilot_Ergebnis_2026-12-21.xlsx`):
+
+- Opus: beide vorher eingebauten Fehler gefunden. Von 53 Funden hat die Gegenprüfung 47 bestätigt,
+  1 widerlegt und 5 als unklar markiert. Claudes Stichprobe am Berichtstext: 4 von 4 richtig.
+- Kosten: etwa 210.000 Tokens je Firmenjahr. Hiwi-Firmenjahre (317) etwa 65 Mio., alle 498
+  etwa 100 Mio.
+- Vergleichslauf mit Sonnet an denselben 5 Firmenjahren (Ergebnis in
+  `Review_Claude/pilot_2026-12-21/Vergleich_Opus_Sonnet_2026-12-21.xlsx`): Sonnet hat nur einen der
+  beiden eingebauten Fehler gefunden und etwa 16 der 47 bestätigten Opus-Funde. Zweimal kam es nicht
+  an den Bericht. Bei Pfeiffer hat es die Werte des falschen Vorstandsmitglieds gelesen, und seine
+  Gegenprüfung hat diese 4 falschen Funde bestätigt. Entscheidung: Prüfläufe mit Opus.
+- Nachtlauf gestartet am 21.12.2026 gegen 21 Uhr: Opus, 309 Hiwi-Firmenjahre (1.983 Zeilen, ohne
+  Nicht-Mitglieder und Pilot-Firmenjahre), darunter 10 noch nicht erhobene Firmenjahre. Dateien in
+  `Review_Claude/nachtlauf_2026-12-21/`. Danach eine Fundliste als Excel wie beim Pilot. Die
+  übrigen 169 Firmenjahre (SSRN, Heiko, Christian) können in einem zweiten Lauf folgen.
+- Die bestätigten Funde des Pilots werden nach Christians Durchsicht mit `2_8`/`2_9` übernommen.
+
 ## Heikos Blöcke zusammengeführt (Christian, 21.12.2026)
 
 Heikos Datei `ESG_Ziele_Panel_2023-2025_Stand_2026-12-19.xlsx` (Hessenbox) liegt lokal in
