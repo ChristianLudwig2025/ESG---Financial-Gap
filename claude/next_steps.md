@@ -1,5 +1,41 @@
 # Next steps
 
+## Nachtlauf, Nachprüfung und ESG-Anteil je Komponente (Christian, 22.12.2026)
+
+Nachtlauf (Lauf `wf_60a42a42-23e`): Er ist nach 1,9 Stunden am 5-Stunden-Limit stehen geblieben.
+Die Erstprüfung ist für 308 von 309 Firmenjahren fertig (Zalando 2025 fehlt), die Gegenprüfung erst
+für 4. Fundliste: `Review_Claude/nachtlauf_2026-12-21/Nachtlauf_Ergebnis_2026-12-22_v2.xlsx`
+(3.303 Funde, Spalten "Entscheidung Christian" und "Kommentar" für die Durchsicht). Die
+Gegenprüfung wird mit demselben Skript fortgesetzt, danach wird die Liste neu gebaut.
+
+Blockierte Berichte: Bayer 2023 und 2025, Schaeffler 2023, Sixt 2023 und Symrise 2023 sind aus dem
+Web-Archiv nachgeladen (`Verguetungsberichte_Cache/claude_downloads_2026-12-22/`, Herkunft in
+`sources.csv`) und nachgeprüft (72 Funde, 69 bestätigt, 3 widerlegt, schon in der v2-Liste). Von
+Hand im Browser zu laden: Airbus 2025 (Archivkopie abgeschnitten), E.ON 2025, Stabilus 2025 und
+SCHOTT Pharma 2025 (die HV-Einladungen verweisen nur auf die Firmenseite).
+
+ESG-Anteil je Komponente (Entscheidung 0.2 (7)): `ESG_weight` für 2023 und 2025 wie 2024.
+`weight_pct` wird nicht geprüft und nicht ausgewertet, die Gewichtsfunde der Liste sind damit
+zurückgestellt. Mit `2_8` geschrieben: `Korrekturen_2026-12-22_ESG_weight_2023_2025.csv`, 490
+Zellen in 189 sauberen Komponenten (Prüfung bestanden, Backup in `_alt/`). Nachzusehen waren 412
+Komponenten in 271 Firmenjahren, Liste in
+`Review_Claude/esg_weight_2026-12-22/ESG_weight_nachschlagen_2026-12-22.xlsx` (202 mit sauberen
+Daten, aber einem Fund des Nachtlaufs, 210 mit unsauberen Gewichten).
+
+Nachschlagen im Bericht (Lauf `wf_fcdc5d0b-c8d`, Opus, gestartet 22.12. nachmittags): 407
+Komponenten in 266 Firmenjahren, ein Agent je Firmenjahr. Jeder Wert hat Rechnung, Seite und Zitat.
+5 Komponenten von Nicht-Mitgliedern entfallen. Regeln in `PROJECT_PLAN.md` 0.2 (7), Anweisung und
+Eingaben in `Review_Claude/esg_weight_2026-12-22/lookup/`. Ein Skript prüft, ob jedes Zitat in der
+Berichtsdatei steht und jede `goal_id` genau einem Eintrag zugeordnet ist. Geschrieben wird nur,
+was alle Prüfungen besteht. Teil 1 (erste 70 Firmenjahre) mit `2_8` geschrieben:
+`Korrekturen_2026-12-22_ESG_weight_Bericht_teil1.csv`, 268 Zellen, 80 Komponenten vollständig
+(Prüfung bestanden, Backup in `_alt/`). Liste mit allen Einträgen und den offenen Fällen:
+`lookup/ESG_weight_Bericht_teil1_2026-12-22.xlsx`. Teil 2 folgt nach Ende des Laufs. Offen
+bleiben Komponenten mit ESG als reinem Faktor, nicht bestimmbarem Anteil, Widerspruch zum Master
+(z. B. Anteil 0, aber ESG-Zeile im Master) und im Master fehlende LTI-Tranchen. Beim Angleichen
+von 2024 prüfen: Dort trägt eine ausgelaufene Tranche teils den Anteil der gewährten Tranche
+(z. B. Airbus LTI 2024: 0,3 ohne ESG-Zeile).
+
 ## Entscheidungen, Korrekturen und KI-Pilot (Christian, 21.12.2026, abends)
 
 Entscheidungen (Wortlaut in `PROJECT_PLAN.md`, Zeilen 0.1 und 0.2):
