@@ -1,5 +1,43 @@
 # Next steps
 
+## `ESG_weight` wird nicht ausgewertet, Zielerreichung bei mehreren Vorständen (Christian, 23.12.2026)
+
+Entscheidungen (Wortlaut in `PROJECT_PLAN.md`, Zeile 0.2, Punkte (7) und (8)):
+
+- `ESG_weight` wird nicht ausgewertet. Der ESG-Anteil unterscheidet sich oft zwischen den
+  Vorstandsmitgliedern, der Master sammelt aber die Ziele des ganzen Vorstands. Wird ein Gewicht je
+  Ziel gebraucht, bekommt jedes Ziel 1 / Zahl der Ziele der Firma im Jahr.
+- Die 1.005 Zellen vom 22.12. bleiben stehen (Belege in `Review_Claude/esg_weight_2026-12-22/`).
+  Sie werden nicht vervollständigt, 2024 wird nicht angeglichen. Die offenen Fälle der Liste
+  `lookup/ESG_weight_Bericht_2026-12-22.xlsx` und die Regel mit dem Vorsitzenden sind erledigt.
+- `achievement_pct` bei mehreren Vorstandsmitgliedern (bisherige Praxis): einfacher Mittelwert über
+  die Mitglieder, für die eine Erreichung genau dieses Ziels berichtet ist, ohne Gesamterreichungen,
+  die auch andere Ziele enthalten.
+
+Folgen:
+
+- Durchsicht der Nachtlauf-Funde: Der Nachtlauf kannte die Mittelungsregel nicht. Nach
+  Stichwortsuche erwähnen bis zu 41 Funde zu `achievement_pct` in 32 Firmenjahren einen Mittelwert
+  oder den CEO (z. B. Deutsche Bank 2025, ELMOS 2023). Ein Teil betrifft Mittelwerte über Teilziele,
+  nicht über Vorstände (z. B. Aixtron 2023, Dräger 2023, Commerzbank 2025). Funde, die einen
+  Mittelwert über Vorstände durch den Wert eines Mitglieds ersetzen, werden abgelehnt.
+- Paper (Plan 3.4): Der Abschnitt "ESG Target Weighting and Target Achievement" mit
+  `tab_a_esg_weight` und die Sätze zu den Gewichten in Executive Summary, Diskussion und Schluss
+  gehen für das Panel nicht mehr. Streichen oder nur für 2024 behalten, mit Christina und Heiko.
+- Codebook v1.1: Mittelungsregel bei `achievement_pct` und Vermerk, dass `ESG_weight` und
+  `weight_pct` nicht ausgewertet werden, zu den übrigen offenen Punkten (Jahresregel, 5.2, 5.3,
+  LTI-Tranchen, Zu- und Abschläge).
+
+Aus dem Nachschlagen bleibt für die Ziele selbst wichtig (vor dem Einfrieren prüfen, Blatt "Offen"
+der Liste):
+
+- 9 Komponenten, für die der Bericht einen ESG-Anteil nennt, der Master aber keine ESG-Zeile hat:
+  Bilfinger 2025 STI, Lufthansa 2025 STI, Telekom 2025 LTI, Infineon 2025 LTI, Porsche SE 2025 LTI,
+  Rational 2025 LTI, Sartorius 2025 LTI, Encavis 2023 LTI, ThyssenKrupp 2023 STI. Hier fehlen
+  vermutlich ESG-Ziele.
+- 150 Einträge zu LTI-Tranchen, die im Master keine Zeilen haben. Ob sie nach der Tranchen-Regel
+  (0.2 (5)) dazugehören, ist offen.
+
 ## Nachtlauf, Nachprüfung und ESG-Anteil je Komponente (Christian, 22.12.2026)
 
 Nachtlauf (Lauf `wf_60a42a42-23e`): Er ist nach 1,9 Stunden am 5-Stunden-Limit stehen geblieben.
@@ -30,8 +68,14 @@ Berichtsdatei steht und jede `goal_id` genau einem Eintrag zugeordnet ist. Gesch
 was alle Prüfungen besteht. Teil 1 (erste 70 Firmenjahre) mit `2_8` geschrieben:
 `Korrekturen_2026-12-22_ESG_weight_Bericht_teil1.csv`, 268 Zellen, 80 Komponenten vollständig
 (Prüfung bestanden, Backup in `_alt/`). Liste mit allen Einträgen und den offenen Fällen:
-`lookup/ESG_weight_Bericht_teil1_2026-12-22.xlsx`. Teil 2 folgt nach Ende des Laufs. Offen
-bleiben Komponenten mit ESG als reinem Faktor, nicht bestimmbarem Anteil, Widerspruch zum Master
+`lookup/ESG_weight_Bericht_teil1_2026-12-22.xlsx`. Lauf fertig (266 Firmenjahre, keine Fehler,
+44 Minuten, 21,3 Mio. Tokens). Teil 2 mit `2_8` geschrieben:
+`Korrekturen_2026-12-22_ESG_weight_Bericht_teil2.csv`, 737 Zellen (Prüfung bestanden, Backup in
+`_alt/`). Zusammen 272 von 407 Komponenten vollständig. Gesamtliste mit allen 574 Einträgen:
+`lookup/ESG_weight_Bericht_2026-12-22.xlsx` (Blätter Werte, Offen, Korrekturen 2_8). Stand
+`ESG_weight` danach: 2023 71 % der Zeilen (ESG-Zeilen 64 %), 2025 74 % (71 %), 2024 95 % (96 %).
+Überholt am 23.12.2026, `ESG_weight` wird nicht ausgewertet (siehe oben). Bis dahin offen waren
+Komponenten mit ESG als reinem Faktor, nicht bestimmbarem Anteil, Widerspruch zum Master
 (z. B. Anteil 0, aber ESG-Zeile im Master) und im Master fehlende LTI-Tranchen. Beim Angleichen
 von 2024 prüfen: Dort trägt eine ausgelaufene Tranche teils den Anteil der gewährten Tranche
 (z. B. Airbus LTI 2024: 0,3 ohne ESG-Zeile).
