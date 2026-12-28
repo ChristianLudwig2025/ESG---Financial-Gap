@@ -1,5 +1,93 @@
 # Next steps
 
+## LTI-Tranchen präzisiert, Folgen für die 902 fehlenden Ziele (Christian, 28.12.2026)
+
+Regel (Wortlaut in `PROJECT_PLAN.md`, 0.2 (5), Präzisierung vom 28.12.2026): Jede Tranche, deren
+Laufzeit das Jahr enthält, gehört ins Firmenjahr, auch ohne Erreichung (dann n.a.), weil ihre Ziele
+verfolgt wurden. Als Erreichung für das Jahr gelten Jahresscheiben und die Erreichung der im Jahr
+ausgelaufenen Tranche über den ganzen Zeitraum. Gleiche Kennzahl, gleicher Zielwert (falls
+berichtet) und gleiche Erreichung (auch beide n.a.) in mehreren Tranchen ergeben eine Zeile.
+Achtung: Der Nachtlauf kannte nur die alte Fassung (gewährte plus ausgelaufene mit Erreichung).
+Laufende Tranchen ohne Erreichung hat er nicht gesucht, seine Vorschläge sind dafür unvollständig.
+
+Herkunft der 902 Funde "fehlendes Ziel" im Blatt "Fehlende Ziele (Vorschlag)" (Stichwortsuche,
+ungefähr): 872 nicht gegengeprüft, 235 Firmenjahre (nur 2023 und 2025), Median 3 je Firmenjahr.
+
+- 587 LTI: 311 ältere Tranche (265 mit Erreichung, 39 ohne), 235 gewährte Tranche (207 ohne
+  Erreichung), 41 sonstige. Fast alle Firmenjahre haben schon LTI-Zeilen, es fehlt die jeweils
+  andere Tranche. Nach der Regel bleiben alle Kandidaten, deren Tranche das Jahr enthält. Gleiche
+  Ziele in mehreren Tranchen werden zusammengelegt (Zahl erst nach Prüfung bekannt).
+- 307 STI: 106 Einzelziele einzelner Vorstände, 57 Teilziele eines Sammelziels, 44 Modifikatoren
+  oder Zu- und Abschläge (alle drei sind Codebook-Fragen, noch offen), 100 sonstige.
+- 37 Dubletten (gleiches Firmenjahr, gleicher Zielname), 8 Firmenjahre mit 10 oder mehr Funden.
+
+Filter nach der Regel (Skript im Scratchpad `filter_tranches.py`, Liste
+`Review_Claude/tranchen_2026-12-28/Tranchen_Kandidaten_2026-12-28.csv`): Von 587 LTI-Vorschlägen
+liegt nach dem Text bei 7 das Jahr nicht in der Tranche, die Stichprobe zeigt aber Lesefehler
+(Freenet LTIP 5, Deutz LTI 2019 bis 2022 mit Laufzeit bis Februar 2023). 4 sind Dubletten
+untereinander, 18 gleichen vermutlich einer Master-Zeile. Bleiben rund 560 in 201 Firmenjahren,
+330 mit Erreichung, 228 mit n.a. Ob sie "exakt dasselbe Ziel" wie eine andere Tranche sind, geht
+nur am Bericht.
+
+Offen: Einzelziele, Teilziele und Modifikatoren im Codebook entscheiden. Prüflauf für die
+Tranchen (Vorschlag Claude): je Firmenjahr mit LTI alle Tranchen, deren Laufzeit das Jahr enthält,
+am Bericht auflisten, mit dem Master abgleichen, Dubletten nach (c) zusammenlegen, fehlende Zeilen
+mit Beleg vorschlagen. Weil der Nachtlauf laufende Tranchen ohne Erreichung nicht gesucht hat,
+müssen alle Firmenjahre mit LTI geprüft werden (2023: 149, 2025: 152, 2024: 151, falls 2024
+einbezogen wird), nicht nur die 201 mit Vorschlägen. Von Christian freigegeben für alle drei
+Jahre mit Opus, gestartet am 28.12.2026: 459 Firmenjahre, ein Agent je Firmenjahr, Ordner
+`Review_Claude/tranchen_2026-12-28/` (Anweisung, Eingaben, Argumente zum Fortsetzen). Danach:
+Zitate maschinell prüfen, Liste für Christian, neue Zeilen über 2_9 (grün), Dubletten und Zeilen
+außerhalb des Jahres als Markierung. In den Master kommt nichts ohne Christians Ja.
+
+## 9 Komponenten nachgetragen, Nachtlauf-Funde im Master farbig markiert (Christian, 23.12.2026)
+
+Prüfung der 9 Komponenten ohne ESG-Zeile (Empfehlungen von Christian angenommen):
+
+- 6 Zellen geändert (`Rohdaten_final/Korrekturen_2026-12-23_Pruefung_9_Komponenten.csv`, 2_8):
+  `is_ESG` Finanziell → ESG bei Bilfinger 2025 (2384 bis 2386) und Lufthansa 2025 (2408, 2409),
+  dieselben Ziele sind 2023 und 2024 ESG. Encavis 2023: Vermerk in `comments` von 389 zum
+  ESG-Bonus ohne genannte Ziele, keine eigene Zeile.
+- 14 Zeilen eingefügt (`Einfuegungen_2026-12-23_Pruefung_9_Komponenten.csv`, 2_9, goal_id 3227 bis
+  3240, `coded_by` Claude): Telekom 2025 LTI (4), Infineon 2025 LTI (3), Rational 2025 LTI (4),
+  Sartorius 2025 LTI (2), ThyssenKrupp 2023 STI (Talentziel). Quelle mit URL und Seite in jeder Zeile.
+- Nicht aufgenommen: Rational ConnectedCooking (strategisch, Codebook 5.1), Porsche SE 2025 LTI
+  (Aufschub des Bonus, wie 2023 und 2024 nur STI-Zeilen, keine Doppelzählung).
+
+Markierung (neues Skript `Codes/2_build/2_10_mark_review.py`, Farben in `config.py`
+`REVIEW_FILLS`, Legende im Master ergänzt, Sicherung `_alt/..._vor_2_10_2026-12-23_100517.xlsx`,
+Protokoll `Rohdaten_final/Markierungen_log.csv`). Eingabe aus
+`Review_Claude/markierung_2026-12-23/` (aus den 3.303 Funden des Nachtlaufs v2):
+
+| Farbe | Bedeutung | Zellen |
+|---|---|---|
+| Orange kräftig | Abweichung, hohe Sicherheit | 1.152 |
+| Orange hell | Abweichung, mittlere oder niedrige Sicherheit | 1.065 |
+| Rot (ganze Zeile) | Zeile laut Prüfung überzählig | 48 Zeilen |
+| Grün (ganze Zeile) | heute von Claude eingefügt | 14 Zeilen |
+| Blau | heute von Claude geändert | 6 |
+
+- Jede markierte Zelle hat eine Notiz (Autor "Claude Prüfung") mit Vorschlag, Grund, Seite, Zitat
+  und Bericht-URL. Gelb war im Master schon belegt (418 Zellen), daher andere Farben.
+- Nicht markiert: 570 Funde nur zu Gewichtsspalten (0.2 (7)), 3 widerlegte, 22 heute erledigte oder
+  abgelehnte, 1 schon übernommener.
+- 911 Funde ohne Zelle im Master (902 fehlende Ziele) stehen im neuen Blatt "Fehlende Ziele
+  (Vorschlag)" mit leeren Spalten Entscheidung und Kommentar.
+- 78 Notizen zu `achievement_pct` tragen den Hinweis auf die Mittelungsregel 0.2 (8).
+- goal_id 651 (`target_baseline_year`, `target_horizon_year`) wurde seit der Prüfung geändert, die
+  Notiz sagt das.
+- 8 Zellen hatten vorher eine Designfarbe (Gewichtsspalten von 2577 und 2589, rote Zeilen), die
+  Notiz nennt sie.
+
+Nächste Schritte:
+
+1. Christian geht die Markierungen durch: übernehmen = Wert ändern, ablehnen = stehen lassen, in
+   beiden Fällen die Farbe entfernen. Rote Zeilen nicht selbst löschen (Hyperlinks), nur in der
+   Notiz oder in `comments` vermerken.
+2. Danach vergleicht Claude den Master mit der Sicherung vom 23.12. und protokolliert jede
+   Änderung (Korrekturen-Log). Angenommene fehlende Ziele werden mit 2_9 eingefügt, abgelehnte
+   überzählige Zeilen nur mit Christians Ja über 2_7 gelöscht.
+
 ## `ESG_weight` wird nicht ausgewertet, Zielerreichung bei mehreren Vorständen (Christian, 23.12.2026)
 
 Entscheidungen (Wortlaut in `PROJECT_PLAN.md`, Zeile 0.2, Punkte (7) und (8)):
@@ -34,7 +122,7 @@ der Liste):
 - 9 Komponenten, für die der Bericht einen ESG-Anteil nennt, der Master aber keine ESG-Zeile hat:
   Bilfinger 2025 STI, Lufthansa 2025 STI, Telekom 2025 LTI, Infineon 2025 LTI, Porsche SE 2025 LTI,
   Rational 2025 LTI, Sartorius 2025 LTI, Encavis 2023 LTI, ThyssenKrupp 2023 STI. Hier fehlen
-  vermutlich ESG-Ziele.
+  vermutlich ESG-Ziele. (Erledigt am 23.12.2026, siehe oben.)
 - 150 Einträge zu LTI-Tranchen, die im Master keine Zeilen haben. Ob sie nach der Tranchen-Regel
   (0.2 (5)) dazugehören, ist offen.
 
