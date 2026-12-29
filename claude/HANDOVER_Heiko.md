@@ -16,7 +16,7 @@ Den Gesamtplan findest du in `claude/PROJECT_PLAN.md`.
 | Code | GitHub `ChristianLudwig2025/ESG---Financial-Gap` (privat), lokal `ESG-Financial Gap/esg_gap_repo/` |
 | **Gemeinsame Rohdatendatei** | `ESG-Financial Gap/Rohdaten_final/ESG_Ziele_Panel_2023-2025_Stand_2026-10-30.xlsx` |
 | Ursprungsdateien der Hiwis | `ESG-Financial Gap/Rohdaten/` (nicht mehr verändern) |
-| Codierregeln | Im Repo: `claude/codebook/Codebook_EN.docx` (v1.0) und der Entwurf mit nachverfolgten Änderungen `claude/codebook/Codebook_EN_v1.1.docx` (15.12.2026). Der Entwurf enthält die Entscheidungen vom 21., 23. und 28.12.2026 noch nicht, maßgeblich ist `PROJECT_PLAN.md` 0.2. Originale im Projektordner `ESG-Financial Gap/` |
+| Codierregeln | Im Repo: `claude/codebook/Codebook_EN.docx` (v1.0) und der Entwurf mit nachverfolgten Änderungen `claude/codebook/Codebook_EN_v1.1.docx` (15.12.2026, am 29.12.2026 um die Entscheidungen vom 21., 23. und 28.12.2026 ergänzt). Bis zur Annahme des Entwurfs gilt der Wortlaut in `PROJECT_PLAN.md` 0.2. Originale im Projektordner `ESG-Financial Gap/` |
 | Offene Fragen | `claude/OPEN_ISSUES.md` |
 | Was welches Skript macht | `claude/pipeline_map.md` |
 

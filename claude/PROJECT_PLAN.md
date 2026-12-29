@@ -46,10 +46,17 @@ ersten Handelstag, 2. Januar), `year` = Leistungsjahr (0.2, Vorschlag, offene Fr
 Kostenziele vorerst Outcome mit Vermerk (0.2, vertagt), Erreichung und Gewichte als Anteil (Angleichung
 an die Daten seit `2_5`), `goal_id` nie neu nummerieren, Ziele zur Nachhaltigkeitsstrategie = ESG
 (wie im Paper). Nach Entscheidung 0.2 Änderungen annehmen oder ablehnen und als v1.1 final speichern.
-Noch nachzutragen (Stand 28.12.2026): Jahresregel, 5.2, 5.3, LTI-Tranchen (0.2 (5) mit Präzisierung
-vom 28.12., ändert 5.5), Zu- und Abschläge,
-`achievement_pct` bei mehreren Vorstandsmitgliedern (0.2 (8)) sowie `ESG_weight` und `weight_pct`
-als Rohspalten, die nicht ausgewertet werden (0.2 (7)).
+**Am 29.12.2026 nachgetragen** (nachverfolgt, Autor "Claude", Datum 29.12., neue Kommentare 9 bis 15,
+Kommentare 0, 2, 3 und 5 aktualisiert): Jahresregel (abweichendes GJ = Jahr des GJ-Endes, 0.2 (2)),
+5.2 Umweltquoten und Lebensmittelabfälle (0.2 (3)), 5.3 `is_quantitative` nach bisheriger Praxis
+(0.2 (1)), 5.5 LTI-Tranchen (0.2 (5) mit Präzisierung vom 28.12.), Zu- und Abschläge (0.2 (6)),
+`achievement_pct` bei mehreren Vorstandsmitgliedern (0.2 (8)), `ESG_weight` und `weight_pct` als
+Rohspalten ohne Auswertung (0.2 (7)). Als Kommentar offen vermerkt: Leistungsjahr (nicht
+ausdrücklich entschieden), welche Indexliste für abweichende GJ nach der neuen Jahresregel gilt,
+ob eine Kennzahl ohne offengelegten Zielwert quantitativ ist, Einzelziele, Teilziele und
+Modifikatoren im STI, Kostenziele (vertagt). Geprüft mit dem Validator des docx-Skills (alle
+Änderungen nachverfolgt) und in Word geöffnet. Stand vom 15.12. gesichert als
+`ESG-Financial Gap/_alt/Codebook_EN_v1.1_vor_2026-12-29.docx`.
 
 ## Phase 1: Datendatei prüfen und vervollständigen
 

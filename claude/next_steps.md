@@ -279,10 +279,16 @@ anpassen.
 Codebook im Repo (Christian, 29.12.2026): `claude/codebook/Codebook_EN.docx` (v1.0) und
 `claude/codebook/Codebook_EN_v1.1.docx` (Entwurf vom 15.12.2026 mit nachverfolgten Änderungen)
 sind Kopien der Dateien im Projektordner (byte-gleich, .gitignore dafür freigeschaltet). Vorher
-geprüft: nur Regeln, keine lizenzierten Daten. Der Entwurf v1.1 ist noch nicht an die
-Entscheidungen vom 21., 23. und 28.12.2026 angepasst (Jahr = Ende des Geschäftsjahres, ESG_weight
-entfällt, Mittelung über Vorstände, Tranchenregel). Maßgeblich bis dahin ist `PROJECT_PLAN.md` 0.2.
-Wird das Codebook geändert, die Kopie im Repo mit ersetzen.
+geprüft: nur Regeln, keine lizenzierten Daten. Wird das Codebook geändert, die Kopie im Repo mit
+ersetzen.
+
+Codebook v1.1 nachgezogen (Christian, 29.12.2026): Die Entscheidungen vom 21., 23. und 28.12.2026
+stehen jetzt als nachverfolgte Änderungen im Entwurf (Jahr = Ende des Geschäftsjahres,
+Umweltquoten, `is_quantitative` nach bisheriger Praxis, Zu- und Abschläge, Mittelung über
+Vorstände, `ESG_weight`/`weight_pct` ohne Auswertung, Tranchenregel). Einzelheiten und die offenen
+Kommentare im Absatz zum Codebook-Entwurf in `PROJECT_PLAN.md`. Original im Projektordner und
+Kopie im Repo ersetzt, alter Stand in `ESG-Financial Gap/_alt/`. Offen: Christian sieht die
+Änderungen durch und nimmt sie an oder lehnt sie ab.
 
 ## LTI-Tranchen präzisiert, Folgen für die 902 fehlenden Ziele (Christian, 28.12.2026)
 
