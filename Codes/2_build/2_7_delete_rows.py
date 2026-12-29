@@ -146,6 +146,7 @@ if ws.freeze_panes:                           # shift the frozen pane like Excel
     col = "".join(ch for ch in fp if ch.isalpha())
     row = int("".join(ch for ch in fp if ch.isdigit()))
     ws.freeze_panes = f"{col}{row - sum(r < row for r in excel_rows)}"
+C.keep_review_notes(wb)                   # review notes (2_10) keep their size
 wb.save(MASTER)
 assert ws.max_row == max_row_before - len(excel_rows)
 

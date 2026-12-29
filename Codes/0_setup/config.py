@@ -37,6 +37,27 @@ MASTER_DIR  = REPO.parent / "Rohdaten_final"
 MASTER_GLOB = "ESG_Ziele_Panel_2023-2025_Stand_*.xlsx"
 NO_TARGETS  = "keine Ziele offengelegt"     # value of `goal` for a firm-year without targets
 
+# Review marks set by 2_10_mark_review.py: fill colour (ARGB) and meaning per kind. The colours
+# avoid the yellow (FFFFFF00) already used in the master. 2_9 does not copy them to new rows.
+REVIEW_FILLS = {
+    "abweichung_hoch": ("FFF4B084", "Abweichung laut Prüfung, hohe Sicherheit: Vorschlag in der Notiz, bitte entscheiden"),
+    "abweichung":      ("FFFCE4D6", "Abweichung laut Prüfung, mittlere oder niedrige Sicherheit: Vorschlag in der Notiz, bitte entscheiden"),
+    "ueberzaehlig":    ("FFFF9999", "Ganze Zeile laut Prüfung überzählig: Begründung in der Notiz an goal, bitte entscheiden"),
+    "neu":             ("FFC6EFCE", "Ganze Zeile von Claude eingefügt (mit Freigabe), Herkunft in comments und source"),
+    "geaendert":       ("FFBDD7EE", "Zelle von Claude geändert (mit Freigabe), alter Wert in der Notiz"),
+}
+NOTE_AUTHOR = "Claude Prüfung"
+NOTE_SIZE = (420, 240)       # width, height of the review notes; openpyxl resets them on load
+
+
+def keep_review_notes(wb):
+    """Give every cell note its readable size again before saving (openpyxl shrinks them)."""
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for c in row:
+                if c.comment is not None:
+                    c.comment.width, c.comment.height = NOTE_SIZE
+
 # ---- Known facts of the FY2024 data (from the SSRN version, Table 1) --------
 # Used as assertions in 2_build: a different file breaks them.
 FY2024_N_TARGETS      = 1033

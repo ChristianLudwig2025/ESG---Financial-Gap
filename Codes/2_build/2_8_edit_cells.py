@@ -135,6 +135,7 @@ for i, e in rows:
     assert not (isinstance(c.value, str) and c.value.startswith("=")), f"{c.coordinate} is a formula"
     assert norm(c.value) == norm(e.old), f"sheet cell {c.coordinate} holds {c.value!r}, expected {e.old!r}"
     c.value = typed(e.column, e.new)
+C.keep_review_notes(wb)                   # review notes (2_10) keep their size
 wb.save(MASTER)
 
 # ---- Verify ---------------------------------------------------------------------------------------

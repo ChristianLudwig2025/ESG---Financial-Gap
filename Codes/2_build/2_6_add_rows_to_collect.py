@@ -139,6 +139,7 @@ for row in ws.iter_rows():
     for c in row:
         if c.hyperlink:
             c.hyperlink.ref = c.coordinate
+C.keep_review_notes(wb)                   # review notes (2_10) keep their size
 wb.save(MASTER)
 
 # ---- Verify ------------------------------------------------------------------------------

@@ -214,6 +214,7 @@ if not APPLY:
 
 for s in removed:
     wb.remove(wb[s])
+C.keep_review_notes(wb)                   # review notes (2_10) keep their size
 wb.save(OUT)
 with pd.ExcelWriter(OUT_CHANGES) as xw:
     ch.to_excel(xw, sheet_name="Aenderungen", index=False, freeze_panes=(1, 0))
