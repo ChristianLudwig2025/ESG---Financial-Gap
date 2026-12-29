@@ -283,8 +283,8 @@ geprüft: nur Regeln, keine lizenzierten Daten. Wird das Codebook geändert, die
 ersetzen.
 
 Codebook v1.1 nachgezogen (Christian, 29.12.2026): Die Entscheidungen vom 21., 23. und 28.12.2026
-stehen jetzt als nachverfolgte Änderungen im Entwurf (Jahr = Ende des Geschäftsjahres,
-Umweltquoten, `is_quantitative` nach bisheriger Praxis, Zu- und Abschläge, Mittelung über
+stehen jetzt als nachverfolgte Änderungen im Entwurf (Jahr = Ende des Geschäftsjahres, am selben
+Tag umentschieden, siehe unten, Umweltquoten, `is_quantitative` nach bisheriger Praxis, Zu- und Abschläge, Mittelung über
 Vorstände, `ESG_weight`/`weight_pct` ohne Auswertung, Tranchenregel). Einzelheiten und die offenen
 Kommentare im Absatz zum Codebook-Entwurf in `PROJECT_PLAN.md`. Original im Projektordner und
 Kopie im Repo ersetzt, alter Stand in `ESG-Financial Gap/_alt/`. Offen: Christian sieht die
@@ -292,9 +292,25 @@ Kopie im Repo ersetzt, alter Stand in `ESG-Financial Gap/_alt/`. Offen: Christia
 
 Leistungsjahr entschieden (Christian, 29.12.2026): `year` = Leistungsjahr des Ziels, wie im
 Entwurf vom 15.12. vorgeschlagen (PROJECT_PLAN 0.2). Im Codebook stand die Regel schon als
-nachverfolgte Änderung, nur die Kommentare 2 und 5 sind jetzt auf ENTSCHIEDEN gesetzt. Noch offene
-Kommentare: Indexliste bei abweichendem GJ, Kennzahl ohne offengelegten Zielwert, Einzelziele,
-Teilziele und Modifikatoren im STI, Kostenziele (vertagt).
+nachverfolgte Änderung, nur die Kommentare 2 und 5 sind jetzt auf ENTSCHIEDEN gesetzt.
+
+Jahresregel umentschieden (Christian, 29.12.2026): Ein abweichendes Geschäftsjahr gehört zum
+Kalenderjahr, in dem es **beginnt** (GJ 2023/24 = 2023), wie in Codebook v1.0. Die Indexliste ist
+die vom 2. Januar dieses Jahres und liegt damit immer vor dem Beginn des Geschäftsjahres. Das
+ersetzt die Entscheidung vom 21.12. (Jahr des GJ-Endes). Codebook vom Stand 15.12. neu aufgebaut
+(ohne die Änderungen zum GJ-Ende, ein Satz zur Indexliste neu), PROJECT_PLAN 0.2 (2) geändert.
+Noch offene Kommentare im Codebook: Kennzahl ohne offengelegten Zielwert, Einzelziele, Teilziele
+und Modifikatoren im STI, Kostenziele (vertagt).
+
+Folgen für den Master (erst nach der Zusammenführung der Durchsicht, sonst Konflikt mit den Kopien
+von Christian und Heiko):
+- Firmen mit abweichendem Geschäftsjahr feststellen (steht nicht im Master) und für jede prüfen,
+  nach welcher Regel ihre Jahre eingetragen sind. Am 21.12. war METRO 2025 = GJ 2024/25 (GJ-Ende),
+  Heiko hatte Verbio "VB25" dem Jahr 2024 zugeordnet.
+- Nach dem GJ-Ende eingetragene Firmenjahre um ein Jahr verschieben (`year` mit `2_8`),
+  Stichprobe und `index` nach der Eikon-Liste des neuen Jahres prüfen, Firmenjahre am Rand
+  (neu oder entfallend) mit Christian klären.
+- Prüfen, nach welcher Regel FY2024 (SSRN-Fassung) diese Firmen eingetragen hat.
 
 ## LTI-Tranchen präzisiert, Folgen für die 902 fehlenden Ziele (Christian, 28.12.2026)
 
@@ -470,7 +486,8 @@ Entscheidungen (Wortlaut in `PROJECT_PLAN.md`, Zeilen 0.1 und 0.2):
 
 - Nicht-Mitglieder (I01) bleiben in der Masterdatei und werden in der Analyse ausgeschlossen.
 - `is_quantitative` bleibt bisherige Praxis, Codebook 5.3 wird angepasst.
-- `year` = Kalenderjahr, in dem das Geschäftsjahr endet (GJ 2023/24 = 2024).
+- `year` = Kalenderjahr, in dem das Geschäftsjahr endet (GJ 2023/24 = 2024). Am 29.12.2026
+  umentschieden: Jahr des GJ-Beginns (GJ 2023/24 = 2023).
 - Umweltquoten-Regel angenommen, betroffene Zeilen werden vorher am Bericht geprüft.
 - LTI: gewährte Tranche immer, ausgelaufene zusätzlich, wenn ihre Erreichung berichtet wird.
 - Zu- und Abschläge: `achievement_pct` = 1 + Zuschlag/Maximum.
