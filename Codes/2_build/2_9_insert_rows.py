@@ -43,8 +43,6 @@ from openpyxl.styles import PatternFill
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "0_setup"))
 import config as C  # noqa: E402
 
-REVIEW_RGB = {rgb for rgb, _ in C.REVIEW_FILLS.values()}
-
 APPLY = "--apply" in sys.argv
 INSERTS = Path([a for a in sys.argv[1:] if not a.startswith("--")][0])
 NUMERIC = {"goal_id", "year", "achievement_pct", "achievement_indicator", "weight_pct", "ESG_weight",
@@ -174,8 +172,8 @@ for a in sorted(by_anchor, reverse=True):     # bottom up, so the row numbers ab
             src, dst = ws.cell(r, ci), ws.cell(r + j, ci)
             if src.has_style:                 # same look as the anchor row
                 dst._style = copy(src._style)
-                if src.fill.fill_type and src.fill.fgColor.rgb in REVIEW_RGB:
-                    dst.fill = PatternFill(fill_type=None)   # but not its review mark (2_10)
+                if src.fill.fill_type:
+                    dst.fill = PatternFill(fill_type=None)   # but not its fill (a coder's or a 2_10 mark)
             dst.value = row[name]
 for r_ in ws.iter_rows():                     # links move with their cells (insert_rows leaves .ref)
     for c in r_:

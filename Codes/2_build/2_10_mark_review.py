@@ -12,6 +12,9 @@ Mark list: CSV (sep ";", UTF-8, quoted fields may hold ";" and line breaks) with
            kind   = a key of C.REVIEW_FILLS
            Several marks on one cell: the notes are joined. For the fill a cell mark beats a row
            mark, and among several kinds the first one in C.REVIEW_FILLS wins.
+           Marks of an earlier run stay: a cell that already has a review fill keeps it if its
+           kind comes first in C.REVIEW_FILLS, and a note already on the cell is kept with the
+           new note appended (unless it already holds that text).
 Proposals: --sheet <csv> (optional) writes that CSV to the sheet PROPOSAL_SHEET, replacing an
            older version, with two empty columns Entscheidung and Kommentar for Christian.
 
@@ -57,7 +60,10 @@ MARKS = Path([a for a in argv if not a.startswith("--")][0])
 KINDS = list(C.REVIEW_FILLS)                     # order = precedence
 REVIEW_RGB = {rgb for rgb, _ in C.REVIEW_FILLS.values()}
 LABELS = {"abweichung_hoch": "Orange, kräftig", "abweichung": "Orange, hell", "ueberzaehlig": "Rot",
-          "neu": "Grün", "geaendert": "Blau"}
+          "tranche_neu": "Rot, hell (rosa)", "neu": "Grün", "geaendert": "Blau"}
+assert set(LABELS) == set(KINDS), "every kind in C.REVIEW_FILLS needs a label"
+RGB_KIND = {rgb: k for k, (rgb, _) in C.REVIEW_FILLS.items()}
+MAX_CELL_NOTE = 32000                             # Excel's limit for one note is 32,767 characters
 LEGEND_TITLE = "Farben der Prüfung (2_10_mark_review.py)"
 PROPOSAL_SHEET = "Fehlende Ziele (Vorschlag)"
 MAX_NOTE = 6000                                   # characters per note (Excel allows 32,767)
@@ -129,8 +135,18 @@ say(f"Cells with a note: {len(note_text)}; longest note: {max(map(len, note_text
 wb = openpyxl.load_workbook(MASTER)
 ws = wb["Ziele"]
 assert [c.value for c in ws[1]] == header, "sheet header differs from the data read"
-other_fill = [(r, ci) for (r, ci) in fills
-              if ws.cell(r, ci).fill.fill_type and ws.cell(r, ci).fill.fgColor.rgb not in REVIEW_RGB]
+kept = 0
+for cell, kind in list(fills.items()):           # an earlier, stronger review fill stays
+    c = ws.cell(*cell)
+    old = RGB_KIND.get(c.fill.fgColor.rgb) if c.fill.fill_type else None
+    if old and first({kind, old}) != kind:
+        fills[cell] = old
+        kept += 1
+say(f"Planned cells that keep an earlier, stronger review fill: {kept}")
+inserted = {r for r, ks in row_kinds.items() if ks & {"tranche_neu", "neu"}}   # rows Claude inserted (2_9):
+other_fill = [(r, ci) for (r, ci) in fills                                      # a fill there is a copy of
+              if r not in inserted and ws.cell(r, ci).fill.fill_type          # the anchor row's, no hint
+              and ws.cell(r, ci).fill.fgColor.rgb not in REVIEW_RGB]
 say(f"Planned cells that already have another fill (it is replaced, the note says so): {len(other_fill)}")
 if not APPLY:
     say("\nDry run: nothing written. Run again with --apply.")
@@ -152,8 +168,10 @@ for (r, ci), kind in fills.items():
     ws.cell(r, ci).fill = PatternFill(fill_type="solid", fgColor=C.REVIEW_FILLS[kind][0])
 for (r, ci), text in note_text.items():
     c = ws.cell(r, ci)
-    if c.comment is not None and c.comment.author != C.NOTE_AUTHOR:
-        text = f"{c.comment.text}\n\n{text}"[:MAX_NOTE]     # keep a note written by someone else
+    if c.comment is not None:                    # keep the note already there (earlier run or a person)
+        old = c.comment.text.rstrip()
+        text = old if text.strip() in old else f"{old}\n\n{text}"[:MAX_CELL_NOTE]
+    note_text[(r, ci)] = text                    # what the check below expects
     c.comment = Comment(text, C.NOTE_AUTHOR)
 
 # Colour legend at the end of sheet Legende (replaced if an older one is there)
@@ -173,7 +191,10 @@ for j, kind in enumerate(KINDS, start=1):
     wl.cell(r0 + j, 2, C.REVIEW_FILLS[kind][1])
 steps = [("Vorgehen", "Vorschlag in der Notiz lesen (Maus über die Zelle mit dem roten Dreieck). Übernehmen: "
           "Wert ändern. Ablehnen: Wert lassen. In beiden Fällen danach die Füllfarbe entfernen (Keine Füllung). "
-          "Claude protokolliert die Änderungen danach durch Vergleich mit der Sicherung.")]
+          "Claude protokolliert die Änderungen danach durch Vergleich mit der Sicherung."),
+         ("Ganze Zeilen", "Rot oder hellrot markierte Zeilen nicht von Hand löschen (die Hyperlinks verschieben "
+          "sich sonst). Behalten: Füllfarbe entfernen. Streichen: Füllfarbe lassen und an den Anfang von "
+          "comments 'STREICHEN:' schreiben. Claude löscht diese Zeilen dann mit 2_7.")]
 if proposals is not None:
     steps.append((f"Blatt '{PROPOSAL_SHEET}'", "Ziele, die laut Prüfung im Master fehlen. In Spalte Entscheidung "
                   "ja oder nein eintragen. Claude fügt die angenommenen danach mit 2_9 ein."))

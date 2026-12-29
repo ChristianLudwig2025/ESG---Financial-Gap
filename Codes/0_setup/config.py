@@ -43,6 +43,7 @@ REVIEW_FILLS = {
     "abweichung_hoch": ("FFF4B084", "Abweichung laut Prüfung, hohe Sicherheit: Vorschlag in der Notiz, bitte entscheiden"),
     "abweichung":      ("FFFCE4D6", "Abweichung laut Prüfung, mittlere oder niedrige Sicherheit: Vorschlag in der Notiz, bitte entscheiden"),
     "ueberzaehlig":    ("FFFF9999", "Ganze Zeile laut Prüfung überzählig: Begründung in der Notiz an goal, bitte entscheiden"),
+    "tranche_neu":     ("FFFFC7CE", "Ganze Zeile aus dem Tranchenlauf eingefügt, ungeprüft: Tranche, Beleg und Sicherheit in der Notiz an goal, bitte entscheiden"),
     "neu":             ("FFC6EFCE", "Ganze Zeile von Claude eingefügt (mit Freigabe), Herkunft in comments und source"),
     "geaendert":       ("FFBDD7EE", "Zelle von Claude geändert (mit Freigabe), alter Wert in der Notiz"),
 }

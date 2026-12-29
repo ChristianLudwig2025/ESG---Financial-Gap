@@ -1,5 +1,39 @@
 # Next steps
 
+## Tranchenlauf ausgewertet und in den Master übernommen (Christian, 29.12.2026)
+
+Lauf `wf_fa2378a9-67c`: 459 Firmenjahre (422 fertig, 35 teilweise, 2 nicht prüfbar: Airbus 2023
+und Drägerwerk 2024, Bericht hinter Bot-Sperre). Der erste Durchgang endete am 28.12. mit 425
+Firmenjahren am Nutzungslimit, die 34 übrigen (2024) liefen am 29.12. nach. Alle 1.385 LTI-Zeilen
+des Masters haben ein Urteil. Auswertung (Skripte im Scratchpad `eval_tranchen.py`,
+`build_tranche_apply.py`, `build_tranche_marks.py`) mit allen Listen in
+`Review_Claude/tranchen_2026-12-28/auswertung/`, Prüfliste `Tranchen_Pruefliste_2026-12-29.xlsx`.
+
+- 1.223 neue Zeilen vorgeschlagen. Zitat wörtlich gefunden bei 1.219 (11 davon nur als
+  Tabellenwert auf der genannten Seite), 4 ohne prüfbares Zitat. 32 mögliche Dubletten nach Regel (c)
+  (gleiche Kennzahl, gleicher Zielwert, gleiche Erreichung wie eine andere Zeile des Firmenjahrs).
+  Beide Gruppen nur in der Prüfliste.
+- Christians Entscheidungen (29.12.2026), alle wie empfohlen: alle 1.187 belegten Zeilen in den
+  Master (575 Sicherheit hoch, 492 mittel, 120 niedrig), eigene Farbe hellrot, comments-Zusätze
+  ohne Farbe anhängen, LTI-Vorschläge im Vorschlagsblatt mit Vermerk statt Löschen.
+- Umgesetzt, jeweils mit Sicherung in `Rohdaten_final/_alt/` und Prüfung, dass alte Notizen und
+  Farben bleiben: 2_8 hängt an 719 comments "Tranchenlauf 2026-12-29: ..." an (meist: gilt auch für
+  Tranche X), 2_9 fügt 1.187 Zeilen ein (goal_id 3241 bis 4427, `coded_by` Claude, Master jetzt
+  4.370 Zeilen), 2_10 markiert die neuen Zeilen hellrot (Tranche, Zeitraum, Beleg, Sicherheit in der
+  Notiz an goal), 65 bestehende Zeilen rot (59 nicht im Jahr, 6 Dubletten), 6 unklare Zuordnungen und
+  25 Werte außerhalb der Werteliste hellorange. Vorschlagsblatt: Spalte "Tranchenlauf 29.12.2026",
+  587 LTI-Vorschläge als abgedeckt vermerkt.
+- Darunter die am 23.12. eingefügte Zeile 3233 (Infineon 2025, Tranche 2021): laut Lauf endete die
+  Tranche am 30.9.2024, gehört also nicht zu GJ 2025. Jetzt rot statt grün.
+- Skripte: `config.py` neue Art `tranche_neu`. 2_10 behält frühere Markierungen (stärkere Farbe
+  bleibt, Notizen werden ergänzt). 2_9 kopiert keine Füllfarbe der Ankerzeile mehr. Nicht
+  committet.
+
+Offen: Christian und Heiko gehen die Markierungen durch (Vorgehen in der Legende). Zeilen nicht
+von Hand löschen, sondern "STREICHEN:" an den Anfang von comments schreiben, Claude löscht dann
+mit 2_7. Danach Änderungen gegen die Sicherung protokollieren. Codebook 5.5 an Regel 0.2 (5)
+anpassen.
+
 ## LTI-Tranchen präzisiert, Folgen für die 902 fehlenden Ziele (Christian, 28.12.2026)
 
 Regel (Wortlaut in `PROJECT_PLAN.md`, 0.2 (5), Präzisierung vom 28.12.2026): Jede Tranche, deren
