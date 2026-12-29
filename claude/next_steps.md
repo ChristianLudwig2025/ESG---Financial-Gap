@@ -1,5 +1,239 @@
 # Next steps
 
+## Nachricht an Heiko: Durchsicht der Markierungen (Christian, 29.12.2026)
+
+Hallo Heiko,
+
+die Masterdatei für die Schlussprüfung liegt jetzt in der Hessenbox:
+**ESG_Ziele_Panel_2023-2025_Stand_2026-12-15.xlsx.xlsx**. Achte auf die doppelte Endung, die Datei
+mit einfachem .xlsx ist ein alter Stand.
+
+Neu ist Folgendes: Claude hat für alle Firmenjahre die LTI-Tranchen nachgeprüft. Dabei sind 1.187
+Ziele aus weiteren Tranchen dazugekommen. Nach unserer Regel (PROJECT_PLAN 0.2 (5)) zählt jede
+Tranche, deren Zeitraum das Jahr enthält, und identische Ziele stehen nur einmal drin. Dazu kommen
+markierte Abweichungen und möglicherweise überzählige Zeilen. Die neue letzte Spalte
+**final_review** sagt, wer welche Firma prüft. Firmen, die du selbst kodiert hast, prüfe ich, und
+umgekehrt.
+
+**Dein Teil:** 87 Firmen. Das sind 594 neue Zeilen, 625 bestehende Zeilen mit Markierung und 162
+Vorschläge im Blatt "Fehlende Ziele (Vorschlag)". Die Liste der Firmen steht unten.
+
+**So geht's:**
+1. Lade die Datei herunter, speichere sie als eigene Kopie (z. B. mit "_Heiko" am Ende) und
+   bearbeite sie in Excel am Rechner, nicht im Browser. So bleiben Notizen und Links erhalten.
+2. Filtere final_review auf "Heiko" und ändere nur diese Zeilen. Ich arbeite parallel in meiner
+   Kopie, Claude führt danach beide je Firma zusammen.
+3. Die Begründung steht jeweils in der Notiz (rotes Dreieck, bei ganzen Zeilen an der Zelle goal).
+   Was die Farben bedeuten, steht im Blatt Legende.
+4. **Orange Zellen:** Übernimm den Vorschlag oder lass den Wert stehen. Entferne danach die
+   Füllfarbe.
+5. **Rote oder hellrote Zeilen:** Zum Behalten entfernst du die Füllfarbe. Zum Streichen lässt du
+   die Farbe stehen und schreibst "STREICHEN:" an den Anfang von comments. Bitte keine Zeilen von
+   Hand löschen, sonst verschieben sich die Hyperlinks.
+6. **Vorschläge:** Trag im Blatt "Fehlende Ziele (Vorschlag)" in der Spalte Entscheidung ja oder
+   nein ein.
+
+Wenn du fertig bist, lade deine Kopie bitte wieder hoch und sag mir kurz Bescheid. Claude
+protokolliert dann alle Änderungen gegen die Sicherung, löscht die gestrichenen Zeilen und fügt die
+angenommenen Vorschläge ein.
+
+Danke dir!
+Christian
+
+### Aufteilung je Firma (aus `Aufteilung_final_review_2026-12-29.csv`, Stand 29.12.2026)
+
+"neu" = hellrote Zeilen aus dem Tranchenlauf, "bestehend" = schon vorher vorhandene Zeilen mit
+offener Markierung (orange oder rot), "Vorschläge" = Zeilen im Blatt "Fehlende Ziele (Vorschlag)".
+Alle Jahre einer Firma liegen bei derselben Person.
+
+**Heiko: 87 Firmen, 594 neue Zeilen, 625 bestehende Zeilen, 162 Vorschläge** (davon 8 Firmen wegen Vier-Augen-Regel fest zugeordnet, mit * markiert)
+
+| Firma | neu | bestehend | Vorschläge |
+|---|---:|---:|---:|
+| 1&1 AG | 0 | 4 | 1 |
+| ABOUT YOU HOLDING SE | 0 | 6 | 0 |
+| Adidas AG | 0 | 8 | 1 |
+| ADTRAN Holdings Inc * | 6 | 0 | 0 |
+| Allianz SE | 9 | 16 | 6 |
+| ALZCHEM GROUP AG | 0 | 3 | 0 |
+| Atoss Software SE | 6 | 4 | 4 |
+| Bayer AG | 23 | 16 | 9 |
+| BayWa AG * | 1 | 1 | 0 |
+| Bechtle AG | 5 | 9 | 4 |
+| Beiersdorf AG | 15 | 23 | 9 |
+| Bilfinger SE | 1 | 4 | 0 |
+| BMW AG | 0 | 12 | 6 |
+| CropEnergies AG | 1 | 3 | 0 |
+| CTS Eventim AG & Co. KGaA | 2 | 5 | 0 |
+| Delivery Hero SE | 4 | 7 | 1 |
+| Deutsche Bank AG | 3 | 12 | 5 |
+| Deutsche Börse AG | 16 | 12 | 5 |
+| DEUTSCHE PFANDBRIEFBANK AG | 1 | 10 | 7 |
+| Deutsche Telekom AG | 10 | 15 | 8 |
+| Deutsche Wohnen SE | 2 | 6 | 0 |
+| Deutz AG | 17 | 4 | 0 |
+| DIC Asset AG | 0 | 2 | 0 |
+| DOUGLAS AG | 0 | 5 | 0 |
+| DRAEGERWERK AG & CO KGAA | 5 | 8 | 20 |
+| E.ON SE | 6 | 7 | 2 |
+| ELMOS SEMICONDUCTOR SE | 0 | 4 | 1 |
+| Encavis AG * | 1 | 2 | 0 |
+| Fielmann Group AG | 1 | 4 | 0 |
+| FORMYCON AG | 2 | 2 | 0 |
+| Fraport AG | 4 | 13 | 1 |
+| Fresenius Medical Care AG | 14 | 11 | 1 |
+| Fuchs SE | 1 | 6 | 4 |
+| GEA Group AG | 11 | 9 | 1 |
+| Gerresheimer AG | 23 | 12 | 0 |
+| HAMBORNER REIT AG | 10 | 4 | 3 |
+| Hannover Rück SE | 6 | 8 | 4 |
+| HEIDELBERGER DRUCKMASCHINEN AG | 13 | 18 | 5 |
+| Hensoldt AG | 15 | 4 | 0 |
+| Hochtief AG | 10 | 3 | 0 |
+| HORNBACH HOLDING AG & CO KGAA | 4 | 21 | 1 |
+| Hugo Boss AG | 13 | 7 | 0 |
+| Jenoptik AG | 8 | 24 | 1 |
+| JOST Werke SE | 0 | 6 | 0 |
+| Jungheinrich AG | 9 | 3 | 0 |
+| Klöckner & Co SE | 0 | 12 | 0 |
+| Knorr-Bremse AG | 8 | 6 | 3 |
+| Kontron AG | 4 | 6 | 3 |
+| Krones AG | 12 | 13 | 0 |
+| KWS SAAT SE & Co. KGaA | 5 | 7 | 1 |
+| Lanxess AG | 9 | 2 | 0 |
+| LEG Immobilien AG | 18 | 6 | 0 |
+| Linde | 4 | 0 | 5 |
+| Medios AG | 0 | 8 | 1 |
+| Mercedes-Benz Group AG | 3 | 11 | 0 |
+| METRO AG * | 22 | 7 | 1 |
+| MLP SE | 0 | 2 | 0 |
+| Nagarro SE | 0 | 4 | 0 |
+| Nemetschek SE | 4 | 15 | 8 |
+| Pfeiffer Vacuum Technology AG * | 9 | 0 | 0 |
+| PNE AG | 6 | 9 | 0 |
+| Puma SE | 2 | 10 | 8 |
+| Redcare Pharmacy N.V. | 0 | 8 | 0 |
+| Rheinmetall AG | 4 | 6 | 0 |
+| RWE AG | 12 | 14 | 4 |
+| SAF-HOLLAND SE | 5 | 5 | 1 |
+| SAP SE | 16 | 11 | 0 |
+| SECUNET SECURITY NETWORKS AG | 14 | 5 | 0 |
+| SFC Energy AG | 6 | 13 | 0 |
+| SGL Carbon SE * | 11 | 7 | 0 |
+| Sixt SE | 0 | 8 | 0 |
+| Software AG | 0 | 1 | 0 |
+| Stabilus SE | 9 | 6 | 0 |
+| Sto SE & Co. KGaA * | 2 | 2 | 1 |
+| STRATEC SE | 8 | 5 | 1 |
+| Ströer SE & Co. KGaA | 7 | 6 | 0 |
+| SUEDZUCKER AG | 9 | 3 | 1 |
+| Symrise AG | 4 | 11 | 5 |
+| Süss Microtec SE | 17 | 1 | 0 |
+| TAKKT AG | 1 | 3 | 0 |
+| Telefonica Deutschland Holding AG * | 10 | 0 | 8 |
+| Traton SE | 4 | 3 | 1 |
+| TUI AG | 3 | 6 | 0 |
+| VOSSLOH AG | 14 | 4 | 0 |
+| Wacker Neuson SE | 13 | 7 | 0 |
+| Zalando SE | 38 | 6 | 0 |
+| ZEAL Network | 3 | 3 | 0 |
+
+**Christian: 91 Firmen, 593 neue Zeilen, 624 bestehende Zeilen, 162 Vorschläge** (davon 14 Firmen wegen Vier-Augen-Regel fest zugeordnet, mit * markiert)
+
+| Firma | neu | bestehend | Vorschläge |
+|---|---:|---:|---:|
+| Adesso SE | 3 | 4 | 0 |
+| Adtran Networks SE | 4 | 6 | 0 |
+| Airbus SE * | 4 | 8 | 0 |
+| Aixtron SE | 20 | 8 | 5 |
+| Amadeus Fire AG | 2 | 3 | 2 |
+| Aroundtown S.A. | 4 | 5 | 0 |
+| Aurubis AG | 3 | 8 | 3 |
+| AUTO1 Group SE | 11 | 3 | 1 |
+| BASF SE | 16 | 6 | 5 |
+| Basler AG | 0 | 2 | 0 |
+| Befesa S.A. | 13 | 8 | 0 |
+| Borussia Dortmund GmbH & Co. KGaA | 0 | 1 | 0 |
+| Brenntag SE | 20 | 4 | 4 |
+| Cancom SE | 3 | 4 | 0 |
+| Carl Zeiss Meditec AG | 4 | 7 | 1 |
+| CECONOMY AG | 7 | 16 | 0 |
+| CEWE COLOR HOLDING AG | 13 | 2 | 2 |
+| Commerzbank AG | 0 | 12 | 14 |
+| CompuGroup Medical SE & Co. KGaA * | 2 | 3 | 0 |
+| Continental AG | 17 | 13 | 0 |
+| Covestro AG * | 9 | 0 | 0 |
+| Daimler Truck Holding AG | 8 | 9 | 1 |
+| DERMAPHARM HOLDING SE | 3 | 2 | 0 |
+| DEUTSCHE BETEILIGUNGS AG | 2 | 2 | 0 |
+| DEUTSCHE EUROSHOP AG | 2 | 1 | 0 |
+| Deutsche Lufthansa AG | 12 | 8 | 0 |
+| DHL Group AG (ex Deutsche Post) | 8 | 6 | 2 |
+| DWS Group GmbH & Co. KGaA | 12 | 19 | 3 |
+| Dürr AG | 11 | 1 | 0 |
+| Eckert & Ziegler SE | 2 | 2 | 5 |
+| ENERGIEKONTOR AG | 0 | 4 | 16 |
+| Evonik Industries AG | 3 | 9 | 2 |
+| Evotec SE | 12 | 6 | 1 |
+| Flatexdegiro AG | 3 | 11 | 8 |
+| Freenet AG * | 7 | 6 | 0 |
+| Fresenius SE & Co. KGaA | 11 | 11 | 0 |
+| GFT TECHNOLOGIES SE | 4 | 12 | 2 |
+| Grand City Properties S.A. * | 3 | 1 | 1 |
+| Grenke AG | 9 | 14 | 8 |
+| Heidelberg Materials AG | 10 | 12 | 7 |
+| Hella GmbH & Co. KGaA | 13 | 14 | 5 |
+| HelloFresh SE | 12 | 4 | 0 |
+| Henkel AG & Co. KGaA | 9 | 16 | 0 |
+| Hypoport SE | 0 | 6 | 0 |
+| INDUS HOLDING AG | 6 | 5 | 0 |
+| Infineon AG | 4 | 9 | 1 |
+| IONOS Group SE * | 0 | 1 | 0 |
+| K+S AG | 15 | 9 | 3 |
+| Kion Group AG * | 10 | 9 | 0 |
+| KSB SE & Co. KGaA | 1 | 4 | 0 |
+| LPKF LASER & ELECTRONICS SE | 3 | 1 | 1 |
+| Merck KGaA | 3 | 14 | 2 |
+| MorphoSys AG * | 6 | 3 | 0 |
+| MTU Aero Engines AG | 0 | 10 | 0 |
+| MUTARES AG | 2 | 0 | 0 |
+| Münchener Rückversicherungs-Gesellschaft AG | 14 | 7 | 2 |
+| NewWork SE | 0 | 3 | 0 |
+| Nexus AG * | 0 | 1 | 0 |
+| Nordex SE | 7 | 4 | 4 |
+| NORMA GROUP SE | 2 | 6 | 2 |
+| PATRIZIA SE | 10 | 13 | 2 |
+| Porsche AG | 4 | 12 | 0 |
+| Porsche Automobil Holding SE * | 5 | 6 | 4 |
+| ProSiebenSat.1 Media SE | 12 | 6 | 3 |
+| PVA TEPLA AG | 1 | 4 | 0 |
+| QIAGEN NV | 4 | 9 | 6 |
+| Rational AG | 3 | 4 | 0 |
+| RENK Group AG | 5 | 10 | 0 |
+| RTL Group SA | 0 | 5 | 0 |
+| SALZGITTER AG | 5 | 3 | 1 |
+| Sartorius AG * | 2 | 11 | 0 |
+| SCHAEFFLER AG | 11 | 9 | 2 |
+| SCHOTT Pharma AG & Co. KGaA | 2 | 6 | 0 |
+| Scout24 SE | 14 | 6 | 0 |
+| Siemens AG | 8 | 13 | 6 |
+| Siemens Energy Global GmbH & Co. KG | 20 | 8 | 1 |
+| Siemens Healthineers AG | 8 | 15 | 3 |
+| Siltronic AG | 0 | 11 | 1 |
+| SMA SOLAR TECHNOLOGY AG | 7 | 6 | 0 |
+| SPRINGER NATURE AG & CO KGAA | 0 | 4 | 0 |
+| SYNLAB AG * | 0 | 2 | 0 |
+| TAG Immobilien AG | 5 | 10 | 0 |
+| Talanx AG * | 7 | 8 | 10 |
+| TeamViewer SE | 21 | 11 | 1 |
+| ThyssenKrupp AG | 18 | 3 | 0 |
+| United Internet AG | 5 | 6 | 1 |
+| Verbio SE * | 1 | 1 | 1 |
+| Volkswagen AG | 4 | 8 | 1 |
+| Vonovia SE | 26 | 13 | 1 |
+| Wacker Chemie AG | 0 | 4 | 0 |
+| WUESTENROT & WUERTTEMBERGISCHE AG | 1 | 12 | 5 |
+
 ## Tranchenlauf ausgewertet und in den Master übernommen (Christian, 29.12.2026)
 
 Lauf `wf_fa2378a9-67c`: 459 Firmenjahre (422 fertig, 35 teilweise, 2 nicht prüfbar: Airbus 2023
@@ -26,8 +260,8 @@ des Masters haben ein Urteil. Auswertung (Skripte im Scratchpad `eval_tranchen.p
 - Darunter die am 23.12. eingefügte Zeile 3233 (Infineon 2025, Tranche 2021): laut Lauf endete die
   Tranche am 30.9.2024, gehört also nicht zu GJ 2025. Jetzt rot statt grün.
 - Skripte: `config.py` neue Art `tranche_neu`. 2_10 behält frühere Markierungen (stärkere Farbe
-  bleibt, Notizen werden ergänzt). 2_9 kopiert keine Füllfarbe der Ankerzeile mehr. Nicht
-  committet.
+  bleibt, Notizen werden ergänzt). 2_9 kopiert keine Füllfarbe der Ankerzeile mehr.
+  Committet in ba313ff.
 
 Aufteilung der Durchsicht (Christian, 29.12.2026): neue Spalte `final_review` (Heiko oder
 Christian) am Ende von Ziele und im Vorschlagsblatt, geschrieben von `Codes/2_build/2_11_assign_review.py`
@@ -41,6 +275,14 @@ Offen: Christian und Heiko gehen die Markierungen durch (Vorgehen in der Legende
 von Hand löschen, sondern "STREICHEN:" an den Anfang von comments schreiben, Claude löscht dann
 mit 2_7. Danach Änderungen gegen die Sicherung protokollieren. Codebook 5.5 an Regel 0.2 (5)
 anpassen.
+
+Codebook im Repo (Christian, 29.12.2026): `claude/codebook/Codebook_EN.docx` (v1.0) und
+`claude/codebook/Codebook_EN_v1.1.docx` (Entwurf vom 15.12.2026 mit nachverfolgten Änderungen)
+sind Kopien der Dateien im Projektordner (byte-gleich, .gitignore dafür freigeschaltet). Vorher
+geprüft: nur Regeln, keine lizenzierten Daten. Der Entwurf v1.1 ist noch nicht an die
+Entscheidungen vom 21., 23. und 28.12.2026 angepasst (Jahr = Ende des Geschäftsjahres, ESG_weight
+entfällt, Mittelung über Vorstände, Tranchenregel). Maßgeblich bis dahin ist `PROJECT_PLAN.md` 0.2.
+Wird das Codebook geändert, die Kopie im Repo mit ersetzen.
 
 ## LTI-Tranchen präzisiert, Folgen für die 902 fehlenden Ziele (Christian, 28.12.2026)
 

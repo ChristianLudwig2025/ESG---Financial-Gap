@@ -19,6 +19,9 @@
 !claude/**/
 !claude/**/*.md
 
+# Codebook: coding rules only, no licensed data (copies, originals in the project folder)
+!claude/codebook/*.docx
+
 # Analysis source: the CODE only, never its inputs or outputs.
 !Codes/
 !Codes/**/
