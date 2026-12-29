@@ -71,9 +71,11 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
       kombinierte Domänen ("E,S,G"), Jahreszuordnung: `year` = Leistungsjahr des Ziels (entschieden 29.12.2026),
       nicht Jahr des Berichts (BayWa berichtet im Bericht 2024 die Bonusziele 2023; Details in
       `PROJECT_PLAN.md` 0.2). Außerdem: Kostenziele (Kostenbudget, Fixkosten, Personalkosten,
-      IT-Budget) als Input statt Outcome? **Vertagt (15.12.2026)**: vorerst Outcome wie bisher,
-      neue Kostenziele mit Vermerk "Kandidat Input (Entscheidung 0.2)" in `comments`; betroffen
-      rund 13 Zeilen, Liste in `PROJECT_PLAN.md` 0.2. **Entwurf `claude/codebook/Codebook_EN_v1.1.docx` liegt vor**
+      IT-Budget) als Input statt Outcome? **Entschieden 29.12.2026: Input** (am 15.12. vertagt,
+      bis dahin Outcome mit Vermerk "Kandidat Input (Entscheidung 0.2)" in `comments`); betroffen
+      rund 13 Zeilen, Liste in `PROJECT_PLAN.md` 0.2, Umcodieren nach der Zusammenführung.
+      Ebenfalls entschieden 29.12.2026: Einzelziele, Teilziele und Modifikatoren im STI
+      (`PROJECT_PLAN.md` 0.2 (9) bis (11), Codebook Abschnitt 3). **Entwurf `claude/codebook/Codebook_EN_v1.1.docx` liegt vor**
       (nachverfolgte Änderungen und Kommentare): bitte durchsehen, nach Entscheidung annehmen/ablehnen.
 - [ ] **Zielzeitschrift** festlegen.
 - [x] Datenablage: Hessenbox "ESG - Financial Gap".

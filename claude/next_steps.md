@@ -306,8 +306,24 @@ dass es intern einen Zielwert gibt, der nur nicht veröffentlicht wurde, etwa be
 `is_quantitative` und in 5.3 eingetragen, ersetzt den v1.0-Satz "intern gesetzt, nicht offengelegt
 = qualitativ" (PROJECT_PLAN 0.2 (1)). Offen: Ob der Master dieser Regel folgt, ist nicht geprüft.
 Ein automatischer Abgleich geht nur eingeschränkt, weil `target_value` im Master (Stand 29.12.)
-nur 2023 zu 16 %, 2024 zu 17 % und 2025 zu 46 % der Zeilen gefüllt ist. Noch offene Kommentare im Codebook: Einzelziele, Teilziele und Modifikatoren im STI,
-Kostenziele (vertagt).
+nur 2023 zu 16 %, 2024 zu 17 % und 2025 zu 46 % der Zeilen gefüllt ist.
+
+Einzelziele, Teilziele, Modifikatoren und Kostenziele entschieden (Christian, 29.12.2026, Wortlaut
+in PROJECT_PLAN 0.2 (4) und (9) bis (11)):
+- Einzelziele: Jedes Einzelziel mit ESG- oder Finanzdefinition wird eine Zeile, auch wenn es nur
+  für ein Vorstandsmitglied gilt. Mitglieder in `comments`, Erreichung bei mehreren nach (8).
+- Teilziele: Verschiedene Kennzahlen werden je eine Zeile (z. B. CO2 Scope 1/2 und Scope 3).
+  Dieselbe Kennzahl für mehrere Segmente (z. B. Umsatz je Segment) wird eine Zeile, Erreichung =
+  Mittel gewichtet mit den Segmentgewichten aus dem Bericht, ohne Gewichte einfaches Mittel.
+- Modifikatoren: Benannte ESG- oder Finanzkriterien werden je eine Zeile, Erreichung = der für das
+  Jahr festgesetzte Faktor. Ermessensfaktoren ohne eigenes Ziel (z. B. Traton 2023) nicht.
+- Kostenziele: Input (Kostengrenze in absoluter Höhe oder Budgeteinhaltung). Kennzahlen, die Kosten
+  mit Erträgen verrechnen, bleiben Outcome. Rund 13 Zeilen laut Stichwortsuche vom 15.12.
+Codebook vom Stand 15.12. neu aufgebaut: Satz in Abschnitt 1, drei Absätze in Abschnitt 3, 5.2
+und `goal_category` auf Input, Punkt in 5.4, Kommentare 8 und 15. 67 nachverfolgte Änderungen,
+17 Kommentare, Validator bestanden, Ablehnen aller Änderungen ergibt v1.0, in Word geöffnet.
+Sicherung davor: `_alt/Codebook_EN_v1.1_vor_STI-Regeln_2026-12-29.docx`. Aus 0.2 ist im Codebook
+nichts mehr offen.
 
 Folgen für den Master (erst nach der Zusammenführung der Durchsicht, sonst Konflikt mit den Kopien
 von Christian und Heiko):
@@ -318,6 +334,11 @@ von Christian und Heiko):
   Stichprobe und `index` nach der Eikon-Liste des neuen Jahres prüfen, Firmenjahre am Rand
   (neu oder entfallend) mit Christian klären.
 - Prüfen, nach welcher Regel FY2024 (SSRN-Fassung) diese Firmen eingetragen hat.
+- Kostenziele mit `2_8` auf Input umcodieren (Liste in PROJECT_PLAN 0.2, vorher je Zeile am
+  Bericht prüfen, ob ein Betrag oder eine Quote gemeint ist, z. B. W&W Kosteneffizienz).
+- Nachtlauf-Funde zu Einzelzielen, Teilzielen und Modifikatoren nach den neuen Regeln prüfen,
+  angenommene mit `2_9` eintragen. Segment-Mittel, die bisher einfach gemittelt sind, auf das
+  gewichtete Mittel prüfen, wenn der Bericht Segmentgewichte nennt.
 
 ## LTI-Tranchen präzisiert, Folgen für die 902 fehlenden Ziele (Christian, 28.12.2026)
 
@@ -348,7 +369,8 @@ untereinander, 18 gleichen vermutlich einer Master-Zeile. Bleiben rund 560 in 20
 330 mit Erreichung, 228 mit n.a. Ob sie "exakt dasselbe Ziel" wie eine andere Tranche sind, geht
 nur am Bericht.
 
-Offen: Einzelziele, Teilziele und Modifikatoren im Codebook entscheiden. Prüflauf für die
+Einzelziele, Teilziele und Modifikatoren: am 29.12.2026 entschieden (PROJECT_PLAN 0.2 (9) bis
+(11), im Codebook Abschnitt 3). Prüflauf für die
 Tranchen (Vorschlag Claude): je Firmenjahr mit LTI alle Tranchen, deren Laufzeit das Jahr enthält,
 am Bericht auflisten, mit dem Master abgleichen, Dubletten nach (c) zusammenlegen, fehlende Zeilen
 mit Beleg vorschlagen. Weil der Nachtlauf laufende Tranchen ohne Erreichung nicht gesucht hat,
