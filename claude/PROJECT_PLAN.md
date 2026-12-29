@@ -39,7 +39,7 @@ entschieden sein. Wer: Christian, Christina, Heiko.
 | 0.5 | Zielzeitschrift (beeinflusst Umfang und Schwerpunkt) | **Vorschlag 17.12.2026: Schmalenbach Journal of Business Research (SBUR)**, Strategie im Abschnitt "Zielzeitschrift" unten. Entscheidung Christian, Christina, Heiko |
 | 0.6 | Prüfprotokoll für die Hiwis: wer prüft was, Quelle immer Vergütungsbericht mit Seitenzahl | Vorlage von Christian/Heiko |
 
-**Codebook-Entwurf v1.1 (15.12.2026):** `ESG-Financial Gap/Codebook_EN_v1.1.docx`, neben v1.0, mit
+**Codebook-Entwurf v1.1 (15.12.2026):** `ESG-Financial Gap/Codebook_EN_v1.1.docx` (Kopie im Repo seit 29.12.2026: `claude/codebook/`), neben v1.0, mit
 nachverfolgten Änderungen (Autor "Claude") und 9 Kommentaren, die je Änderung sagen, ob sie entschieden,
 vorgeschlagen oder vertagt ist. Inhalt: Stichtag Jahresbeginn (0.1, entschieden, Eikon-Liste vom
 ersten Handelstag, 2. Januar), `year` = Leistungsjahr (0.2, Vorschlag, offene Frage zu LTI-Tranchen),
