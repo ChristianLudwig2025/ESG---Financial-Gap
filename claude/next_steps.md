@@ -290,6 +290,12 @@ Kommentare im Absatz zum Codebook-Entwurf in `PROJECT_PLAN.md`. Original im Proj
 Kopie im Repo ersetzt, alter Stand in `ESG-Financial Gap/_alt/`. Offen: Christian sieht die
 Änderungen durch und nimmt sie an oder lehnt sie ab.
 
+Leistungsjahr entschieden (Christian, 29.12.2026): `year` = Leistungsjahr des Ziels, wie im
+Entwurf vom 15.12. vorgeschlagen (PROJECT_PLAN 0.2). Im Codebook stand die Regel schon als
+nachverfolgte Änderung, nur die Kommentare 2 und 5 sind jetzt auf ENTSCHIEDEN gesetzt. Noch offene
+Kommentare: Indexliste bei abweichendem GJ, Kennzahl ohne offengelegten Zielwert, Einzelziele,
+Teilziele und Modifikatoren im STI, Kostenziele (vertagt).
+
 ## LTI-Tranchen präzisiert, Folgen für die 902 fehlenden Ziele (Christian, 28.12.2026)
 
 Regel (Wortlaut in `PROJECT_PLAN.md`, 0.2 (5), Präzisierung vom 28.12.2026): Jede Tranche, deren

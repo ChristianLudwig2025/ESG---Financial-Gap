@@ -68,7 +68,7 @@ Skripte `Codes/9_checks/9_1_*` und `9_2_*`. FY2024 reproduziert die SSRN-Zahlen 
       (17 Firmen nacherheben, 11 herausnehmen, Index aus der Mitgliederliste).
 - [ ] **Codebook:** Integration (additiv/faktoriell/Zu-/Abschlag/"Keine"/"Multiplikativ",
       auch für finanzielle Ziele?), strenge `is_quantitative`-Regel auch für 2024?,
-      kombinierte Domänen ("E,S,G"), Jahreszuordnung: Vorschlag `year` = Leistungsjahr des Ziels,
+      kombinierte Domänen ("E,S,G"), Jahreszuordnung: `year` = Leistungsjahr des Ziels (entschieden 29.12.2026),
       nicht Jahr des Berichts (BayWa berichtet im Bericht 2024 die Bonusziele 2023; Details in
       `PROJECT_PLAN.md` 0.2). Außerdem: Kostenziele (Kostenbudget, Fixkosten, Personalkosten,
       IT-Budget) als Input statt Outcome? **Vertagt (15.12.2026)**: vorerst Outcome wie bisher,
