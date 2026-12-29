@@ -29,7 +29,15 @@ des Masters haben ein Urteil. Auswertung (Skripte im Scratchpad `eval_tranchen.p
   bleibt, Notizen werden ergänzt). 2_9 kopiert keine Füllfarbe der Ankerzeile mehr. Nicht
   committet.
 
-Offen: Christian und Heiko gehen die Markierungen durch (Vorgehen in der Legende). Zeilen nicht
+Aufteilung der Durchsicht (Christian, 29.12.2026): neue Spalte `final_review` (Heiko oder
+Christian) am Ende von Ziele und im Vorschlagsblatt, geschrieben von `Codes/2_build/2_11_assign_review.py`
+aus `Review_Claude/tranchen_2026-12-28/auswertung/Aufteilung_final_review_2026-12-29.csv`
+(Scratchpad `split_review.py`). Je Firma eine Person (alle Jahre), selbst codierte Firmen prüft die
+andere Person. Christian 91 Firmen (593 neue, 624 bestehende Zeilen, 162 Vorschläge), Heiko 87
+Firmen (594, 625, 162). Sicherung `_alt/..._vor_2_11_2026-12-29_103107.xlsx`, Legende ergänzt.
+
+Offen: Christian und Heiko gehen die Markierungen durch (Vorgehen in der Legende, Filter auf
+`final_review`). Zeilen nicht
 von Hand löschen, sondern "STREICHEN:" an den Anfang von comments schreiben, Claude löscht dann
 mit 2_7. Danach Änderungen gegen die Sicherung protokollieren. Codebook 5.5 an Regel 0.2 (5)
 anpassen.
