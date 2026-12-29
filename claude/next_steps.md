@@ -299,8 +299,15 @@ Kalenderjahr, in dem es **beginnt** (GJ 2023/24 = 2023), wie in Codebook v1.0. D
 die vom 2. Januar dieses Jahres und liegt damit immer vor dem Beginn des Geschäftsjahres. Das
 ersetzt die Entscheidung vom 21.12. (Jahr des GJ-Endes). Codebook vom Stand 15.12. neu aufgebaut
 (ohne die Änderungen zum GJ-Ende, ein Satz zur Indexliste neu), PROJECT_PLAN 0.2 (2) geändert.
-Noch offene Kommentare im Codebook: Kennzahl ohne offengelegten Zielwert, Einzelziele, Teilziele
-und Modifikatoren im STI, Kostenziele (vertagt).
+Kennzahl ohne Zielwert entschieden (Christian, 29.12.2026): Eine Kennzahl ohne offengelegten
+Zielwert ist qualitativ, es sei denn, Angaben im Bericht (z. B. eine Einheit) deuten darauf hin,
+dass es intern einen Zielwert gibt, der nur nicht veröffentlicht wurde, etwa bei Kennzahlen, die
+üblicherweise gemessen werden (z. B. "CO2-Emissionen senken"), dann quantitativ. Im Codebook bei
+`is_quantitative` und in 5.3 eingetragen, ersetzt den v1.0-Satz "intern gesetzt, nicht offengelegt
+= qualitativ" (PROJECT_PLAN 0.2 (1)). Offen: Ob der Master dieser Regel folgt, ist nicht geprüft.
+Ein automatischer Abgleich geht nur eingeschränkt, weil `target_value` im Master (Stand 29.12.)
+nur 2023 zu 16 %, 2024 zu 17 % und 2025 zu 46 % der Zeilen gefüllt ist. Noch offene Kommentare im Codebook: Einzelziele, Teilziele und Modifikatoren im STI,
+Kostenziele (vertagt).
 
 Folgen für den Master (erst nach der Zusammenführung der Durchsicht, sonst Konflikt mit den Kopien
 von Christian und Heiko):
